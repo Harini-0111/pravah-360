@@ -1,0 +1,322 @@
+{
+  "snapshot_id": "2026-12-17_phase12_frozen",
+  "created_utc": "2026-12-17T06:58:50.466299+00:00",
+  "git": {
+    "active_branch": "research-enhancement",
+    "base_commit_head": "155e8546116d5f11385d145147c1b91951fdc2fe",
+    "master_branch_commit": "155e8546116d5f11385d145147c1b91951fdc2fe",
+    "master_untouched": true
+  },
+  "reproducibility_seeds": {
+    "primary_seed": 42,
+    "bootstrap_rng_seed": 123,
+    "spatial_cv_folds": 5,
+    "spatial_kmeans_clusters": 5,
+    "negative_buffer_pixels": 3,
+    "negative_buffer_m": 495,
+    "jrc_symmetric_threshold_pct": 15.0
+  },
+  "runtime_environment": {
+    "python_version": "3.14.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.4",
+      "pandas": "3.1.0",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.4.1",
+      "lightgbm": "4.7.0",
+      "shap": "0.54.1",
+      "tifffile": "2026.10.15",
+      "shapely": "2.2.0",
+      "fastapi": "0.162.0",
+      "uvicorn": "0.54.0",
+      "matplotlib": "3.11.2",
+      "pytest": "9.2.0"
+    }
+  },
+  "model_artifacts": {
+    "hybrid_mcdm_xgb.joblib": {
+      "size_bytes": 597902,
+      "sha256": "b2571e29ea0681f62ce79ffec90bdb227f317dbb42a447d3f61962715102ea62"
+    },
+    "lightgbm_physical.joblib": {
+      "size_bytes": 876557,
+      "sha256": "55b7a925f59cc133746aa89c1b6b8142cc317fcd8310c72406098f5e2559be8c"
+    },
+    "random_forest_physical.joblib": {
+      "size_bytes": 6703481,
+      "sha256": "009de45dc530ef4aa68c2a2ac163dfa346688bffe32ef2e0ffd0f6277ab5b3b6"
+    },
+    "xgboost_physical.joblib": {
+      "size_bytes": 590617,
+      "sha256": "c5ed8feceabad8f1f97b98f8cfbede84d035bcd623fbbc95157f0fb918dd4d80"
+    }
+  },
+  "input_rasters": {
+    "data/research/rasters/hydro_distance.tif": {
+      "size_bytes": 16338156,
+      "sha256": "d572b65ce0642c23981a513786b71307ca3fd912e666ea5911b63aa9d5f43bee"
+    },
+    "data/research/rasters/landcover_soil_water.tif": {
+      "size_bytes": 54664076,
+      "sha256": "a76f188ac1175154b0de4d12784740b1cedf3c987893f5fea1781f5f2a2f071c"
+    },
+    "data/research/rasters/mandal_lookup.json": {
+      "size_bytes": 4939,
+      "sha256": "d87a7fb9325d433623e9bc32fa7323a8ca93234b6346d621d4b28f0869b2d04d"
+    },
+    "data/research/rasters/mandal_mask.tif": {
+      "size_bytes": 2723250,
+      "sha256": "6204b6a1b7b31001dbb5ddbee4856ab810db5bdf78173e361f40de520a475763"
+    },
+    "data/research/rasters/population_aligned.tif": {
+      "size_bytes": 5446228,
+      "sha256": "fca9ad06a31fba5830f7d0dff4a49dd05d2888dad584d8f59e8f78f58d129bc3"
+    },
+    "data/research/rasters/rainfall_chirps.tif": {
+      "size_bytes": 38326208,
+      "sha256": "08540119cad4e219e2a4d70b7036dde90c5c8f046ba501cc54cd8e09e801354c"
+    },
+    "data/research/rasters/sentinel2_optical.tif": {
+      "size_bytes": 27434216,
+      "sha256": "50afa566f59f6adfd4b660dfca0a6f75f1656e9b88de5a645ef4549e23d8d3ad"
+    },
+    "data/research/rasters/terrain_hydro.tif": {
+      "size_bytes": 43772020,
+      "sha256": "11f721a62a50c1030c2f85bce291dec738a8ce41461456be35d494bccf92dafa"
+    },
+    "data/research/rasters/s1_events/s1_2020_aug.tif": {
+      "size_bytes": 32880156,
+      "sha256": "9f6f5c435c38a539fd220f57fc67b46d1aecd3ab48c45514dcdf7666c98d87d9"
+    },
+    "data/research/rasters/s1_events/s1_2022_jul.tif": {
+      "size_bytes": 32880156,
+      "sha256": "2b39fadc7314d117192babd0df99820f1153a28aa81301c58d4ab59938ad1f81"
+    },
+    "data/research/rasters/s1_events/s1_2023_jul.tif": {
+      "size_bytes": 32880156,
+      "sha256": "10ae642a580c9f733e6906e09967c0f76e2b41dc800d3e5701cb635a0e8b03a4"
+    },
+    "data/research/rasters/s1_events/s1_2024_jul.tif": {
+      "size_bytes": 32880156,
+      "sha256": "07c369d33fef0067d93cf71a696455d2e41723ee758be2c9e3203be1a7a7e831"
+    },
+    "data/research/rasters/s1_events/s1_2024_sep.tif": {
+      "size_bytes": 32880156,
+      "sha256": "df8bc346d35be6d1009594edfa46eb3666c70f7b195dbce883ca3de5fc984f87"
+    }
+  },
+  "copied_snapshot_files": [
+    {
+      "source_rel": "data/research/experiments/phase12_audit_diagnostics.json",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/pre_audit_preserved/phase12_audit_diagnostics.json",
+      "size_bytes": 6136,
+      "sha256": "85864c33fcc3a8092ca07126523c13ee54a62ed609411b17ee6c97b9c43b19f5"
+    },
+    {
+      "source_rel": "data/research/experiments/research_experiments_report.json",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/corrected_outputs/research_experiments_report.json",
+      "size_bytes": 130553,
+      "sha256": "4e054358fd1d5a17fa2ba0fbc954d7c285b063b7956a201adf64c789cdde79bf"
+    },
+    {
+      "source_rel": "data/research/experiments/reference_verification_crossref.json",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/corrected_outputs/reference_verification_crossref.json",
+      "size_bytes": 12580,
+      "sha256": "3d7d5bf61c55fe9f178cccc4f2cee1d6c59f7dc5a944910dbabb64ae07efc064"
+    },
+    {
+      "source_rel": "data/research/dataset_manifest.json",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/corrected_outputs/dataset_manifest.json",
+      "size_bytes": 38773,
+      "sha256": "82ad89654d92a5029c7c9cf44ae61024156cccb360af37559a12a83b59c19508"
+    },
+    {
+      "source_rel": "data/research/infrastructure/osm_roads_summary.json",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/corrected_outputs/osm_roads_summary.json",
+      "size_bytes": 4015,
+      "sha256": "208bb4e48b0ea0a2ca39eb1ab4517c250844d08b592d3f2326c9a26e639714ec"
+    },
+    {
+      "source_rel": "docs/research/literature_review_matrix.csv",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/corrected_outputs/literature_review_matrix.csv",
+      "size_bytes": 18324,
+      "sha256": "c00190847f50f1ef33d78c670fa982f7bc734b030d20622d6859f69b7697ce9d"
+    },
+    {
+      "source_rel": "docs/research/literature_review_matrix.md",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/corrected_outputs/literature_review_matrix.md",
+      "size_bytes": 11093,
+      "sha256": "f2fd91f34d9c3471b6787de068992b7d4d94014140b6ec9634b6696d28ca7124"
+    },
+    {
+      "source_rel": "docs/research/literature_review_matrix.xlsx",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/corrected_outputs/literature_review_matrix.xlsx",
+      "size_bytes": 15027,
+      "sha256": "069f7620828436a6e0c3ed31aba908ca1a2df30c8ecb5a9e53fdb7d1395b8cb5"
+    },
+    {
+      "source_rel": "docs/research/tables/table1_model_comparison_spatial_cv.csv",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/tables/table1_model_comparison_spatial_cv.csv",
+      "size_bytes": 2377,
+      "sha256": "6bb40b00ffd9db41c22546e0e387ea68a55dfea00ed1c3bd0a019b596cc97720"
+    },
+    {
+      "source_rel": "docs/research/tables/table2_ablation_study.csv",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/tables/table2_ablation_study.csv",
+      "size_bytes": 648,
+      "sha256": "60a508c673d1c490ca19bfa207a75806762e3714de1beaa24dc464ebdd1dad3c"
+    },
+    {
+      "source_rel": "docs/research/tables/table3_temporal_validation.csv",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/tables/table3_temporal_validation.csv",
+      "size_bytes": 2780,
+      "sha256": "d0d1eb91f1192ab1e6440e60a4c148aef41add7be2da59d71c3f20e0b4eff5da"
+    },
+    {
+      "source_rel": "docs/research/tables/table4_shap_feature_importance.csv",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/tables/table4_shap_feature_importance.csv",
+      "size_bytes": 569,
+      "sha256": "6a839be2b6046c60b4e42bb099da450fc6c6b99d37da245d13b0a9330ff1c274"
+    },
+    {
+      "source_rel": "docs/research/tables/table5_mandal_exposure_summary.csv",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/tables/table5_mandal_exposure_summary.csv",
+      "size_bytes": 2708,
+      "sha256": "225bcdaa2ccca38ee487f2a9cef0b9af799f1ceb41fb7ec169b99318bc1b7287"
+    },
+    {
+      "source_rel": "docs/research/tables/table6_vif_multicollinearity.csv",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/tables/table6_vif_multicollinearity.csv",
+      "size_bytes": 398,
+      "sha256": "badd91c5dc6ceaf4e88ae4ca2bb8bd9ea144881a8e323033381957f2e0ea18c4"
+    },
+    {
+      "source_rel": "docs/research/figures/fig01_study_area_dem.png",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/figures/fig01_study_area_dem.png",
+      "size_bytes": 1747283,
+      "sha256": "ac014f8763ac92448d80fb56b2724abdc23c7e516ce6224f66c6b27110b3322f"
+    },
+    {
+      "source_rel": "docs/research/figures/fig02_methodology_flowchart.png",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/figures/fig02_methodology_flowchart.png",
+      "size_bytes": 416200,
+      "sha256": "2f107e6654f9cab0cf92411df0b8bc6283a25f1ef7158bca6474b4c0ae2630d7"
+    },
+    {
+      "source_rel": "docs/research/figures/fig03_conditioning_factors.png",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/figures/fig03_conditioning_factors.png",
+      "size_bytes": 5028873,
+      "sha256": "424774f0323c462b478e9b5ee39c2d14d0104d7eb485d11ee1f6ee30e9cebdad"
+    },
+    {
+      "source_rel": "docs/research/figures/fig04_multi_event_sar_inundation.png",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/figures/fig04_multi_event_sar_inundation.png",
+      "size_bytes": 2590575,
+      "sha256": "d6857564b21501d0a0c087b39d605ca50462ae5a01f20c54a395aa0938366f52"
+    },
+    {
+      "source_rel": "docs/research/figures/fig05_susceptibility_comparison_maps.png",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/figures/fig05_susceptibility_comparison_maps.png",
+      "size_bytes": 6250848,
+      "sha256": "898885ba19ee42fbf1591ef66cf44cb9b188f896b71198c097b587f6a5a81fd1"
+    },
+    {
+      "source_rel": "docs/research/figures/fig06_roc_pr_calibration.png",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/figures/fig06_roc_pr_calibration.png",
+      "size_bytes": 640060,
+      "sha256": "10a450ccc6c6efe3cf25335fac1651486285134577ef23993b9f35d73c194766"
+    },
+    {
+      "source_rel": "docs/research/figures/fig07_shap_beeswarm.png",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/figures/fig07_shap_beeswarm.png",
+      "size_bytes": 399072,
+      "sha256": "9eb17833387175708fa6799d56be8a9d028afeb9873f3560ad1458c975a70f3f"
+    },
+    {
+      "source_rel": "docs/research/figures/fig08_shap_global_bar.png",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/figures/fig08_shap_global_bar.png",
+      "size_bytes": 126957,
+      "sha256": "d4c8b9737b07e2e76b233b5258b211a56bf766dde823a946690797cf86fd3fa7"
+    },
+    {
+      "source_rel": "docs/research/figures/fig09_spatial_leakage_and_cm.png",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/figures/fig09_spatial_leakage_and_cm.png",
+      "size_bytes": 209856,
+      "sha256": "3d48521461d16f0309c67f7360614e5fc3c4dc1ceb26c3ea5ac6a7de2942d53a"
+    },
+    {
+      "source_rel": "docs/research/figures/fig10_mandal_exposure_roads_pop.png",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/figures/fig10_mandal_exposure_roads_pop.png",
+      "size_bytes": 182812,
+      "sha256": "3a7f7a48c0fe294343029d1a1ce57289344cedf01838990edf0f9555ff7942c7"
+    },
+    {
+      "source_rel": "scripts/research/acquire_gee_research_layers.py",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/scripts/acquire_gee_research_layers.py",
+      "size_bytes": 18329,
+      "sha256": "acb6de38639785b5c96106bbc1da11966acf1bef758a46ae2c215b4e3944b796"
+    },
+    {
+      "source_rel": "scripts/research/acquire_osm_roads.py",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/scripts/acquire_osm_roads.py",
+      "size_bytes": 7360,
+      "sha256": "36adf102769d9ba9e2290d621ccbbad1dfcfde562d570f6e6d00666c64e8b4e5"
+    },
+    {
+      "source_rel": "scripts/research/audit_phase12_diagnostics.py",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/scripts/audit_phase12_diagnostics.py",
+      "size_bytes": 20847,
+      "sha256": "956c175538adea3e2fa24f3ccdc8cde7e5210a69f90cbbd28068837b183ea168"
+    },
+    {
+      "source_rel": "scripts/research/build_hydro_distance_and_qc.py",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/scripts/build_hydro_distance_and_qc.py",
+      "size_bytes": 14942,
+      "sha256": "040a14e54bfe02ef54d3f2fcc1514d391a0688fe1c2617b0c3dc0aec40358408"
+    },
+    {
+      "source_rel": "scripts/research/export_manuscript_pdf.py",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/scripts/export_manuscript_pdf.py",
+      "size_bytes": 8996,
+      "sha256": "7d67c1386ab334ec64e5e90332b90b36ca07866b7e828b5946de882978040531"
+    },
+    {
+      "source_rel": "scripts/research/freeze_research_snapshot.py",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/scripts/freeze_research_snapshot.py",
+      "size_bytes": 5595,
+      "sha256": "ed3e47ea33b4cda0ce803a6476a9f092a86741f928ad36927c0a961c8d18f8d3"
+    },
+    {
+      "source_rel": "scripts/research/generate_literature_matrix.py",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/scripts/generate_literature_matrix.py",
+      "size_bytes": 29262,
+      "sha256": "688a409810e18c34f5846adba2b4f52c9e7319f71ad440648838bf64476702ad"
+    },
+    {
+      "source_rel": "scripts/research/generate_research_figures.py",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/scripts/generate_research_figures.py",
+      "size_bytes": 20906,
+      "sha256": "165ffe1b5c77b2d0b2f187b7b08b937cbac1e078e5f7d203f3862230d8e02618"
+    },
+    {
+      "source_rel": "scripts/research/mcdm_methods.py",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/scripts/mcdm_methods.py",
+      "size_bytes": 6550,
+      "sha256": "7472a27baf6267efed84b7795b6a6be1aefb52b60262ce3d36f5d739f106a789"
+    },
+    {
+      "source_rel": "scripts/research/run_flood_experiments.py",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/scripts/run_flood_experiments.py",
+      "size_bytes": 49962,
+      "sha256": "9f7fb4d0c4465f6996d0c6294195337f1a596d017a738e6cec2ec2f601523bdd"
+    },
+    {
+      "source_rel": "scripts/research/verify_references_crossref.py",
+      "snapshot_rel": "data/research/snapshots/2026-12-17_phase12_frozen/scripts/verify_references_crossref.py",
+      "size_bytes": 3444,
+      "sha256": "c1c0a46929b72710446d94a2fc9aa9dff21e445a6b28553d41b0eeb53635e7d4"
+    }
+  ]
+}

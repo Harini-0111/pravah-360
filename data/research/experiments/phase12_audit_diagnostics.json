@@ -1,0 +1,270 @@
+{
+  "sentinel1_vs_s2_iou_decomposition": {
+    "orig_s2_water_px": 90197,
+    "orig_s1_flood_px": 42343,
+    "orig_inter_px": 35065,
+    "orig_iou": 0.3597,
+    "orig_precision": 0.8281,
+    "orig_recall": 0.3888,
+    "s2_open_water_gt025_px": 32378,
+    "open_water_iou": 0.3436,
+    "open_water_recall": 0.5902,
+    "pct_missed_s2_water_on_cropland": 89.65,
+    "median_vh_post_on_missed_s2_water_db": -19.31,
+    "median_dvh_on_missed_s2_water_db": -1.93
+  },
+  "leakage_and_spatial_buffer_sensitivity": [
+    {
+      "regime": "A_Baseline_AsReported (JRC<50 pos, JRC<15 neg)",
+      "n_samples": 8000,
+      "pooled_roc_auc": 0.9867,
+      "fold_auc_mean": 0.9794,
+      "fold_auc_std": 0.0159,
+      "fold_aucs": [
+        0.9981,
+        0.9725,
+        0.986,
+        0.9561,
+        0.9843
+      ],
+      "fold_mcc_mean": 0.8321,
+      "fold_mcc_std": 0.0613,
+      "min_train_test_border_km": 0.319
+    },
+    {
+      "regime": "B_Symmetric_JRC (JRC<15 on BOTH + 2km border guard)",
+      "n_samples": 8000,
+      "pooled_roc_auc": 0.9861,
+      "fold_auc_mean": 0.9806,
+      "fold_auc_std": 0.012,
+      "fold_aucs": [
+        0.9972,
+        0.9762,
+        0.9645,
+        0.98,
+        0.9851
+      ],
+      "fold_mcc_mean": 0.8288,
+      "fold_mcc_std": 0.0426,
+      "min_train_test_border_km": 2.018
+    },
+    {
+      "regime": "C_FlatFloodplain_Only (slope<5 on BOTH pos & neg)",
+      "n_samples": 8000,
+      "pooled_roc_auc": 0.9768,
+      "fold_auc_mean": 0.9741,
+      "fold_auc_std": 0.0096,
+      "fold_aucs": [
+        0.9749,
+        0.9826,
+        0.9589,
+        0.9724,
+        0.9819
+      ],
+      "fold_mcc_mean": 0.8126,
+      "fold_mcc_std": 0.0521,
+      "min_train_test_border_km": 2.018
+    },
+    {
+      "regime": "D_Strict_HydroTerrain_Only (no MNDWI/NDVI/Crop/Built)",
+      "n_samples": 8000,
+      "pooled_roc_auc": 0.972,
+      "fold_auc_mean": 0.9562,
+      "fold_auc_std": 0.0266,
+      "fold_aucs": [
+        0.9948,
+        0.9296,
+        0.9324,
+        0.9633,
+        0.961
+      ],
+      "fold_mcc_mean": 0.7266,
+      "fold_mcc_std": 0.0801,
+      "min_train_test_border_km": 2.018
+    },
+    {
+      "regime": "E_Strict_Flat_AND_HydroTerrain_Only",
+      "n_samples": 8000,
+      "pooled_roc_auc": 0.9586,
+      "fold_auc_mean": 0.9463,
+      "fold_auc_std": 0.0179,
+      "fold_aucs": [
+        0.9337,
+        0.967,
+        0.9236,
+        0.9595,
+        0.9475
+      ],
+      "fold_mcc_mean": 0.721,
+      "fold_mcc_std": 0.0514,
+      "min_train_test_border_km": 2.018
+    }
+  ],
+  "chronological_and_spatiotemporal_validation": [
+    {
+      "model": "Random_Forest",
+      "forward_temporal_auc": 0.9862,
+      "forward_temporal_f1": 0.9388,
+      "forward_temporal_mcc": 0.8784,
+      "spatio_temporal_east2west_auc": 0.983,
+      "spatio_temporal_east2west_f1": 0.9379,
+      "spatio_temporal_east2west_mcc": 0.869
+    },
+    {
+      "model": "XGBoost",
+      "forward_temporal_auc": 0.9872,
+      "forward_temporal_f1": 0.9438,
+      "forward_temporal_mcc": 0.8883,
+      "spatio_temporal_east2west_auc": 0.9808,
+      "spatio_temporal_east2west_f1": 0.9355,
+      "spatio_temporal_east2west_mcc": 0.8612
+    },
+    {
+      "model": "LightGBM",
+      "forward_temporal_auc": 0.9863,
+      "forward_temporal_f1": 0.94,
+      "forward_temporal_mcc": 0.8806,
+      "spatio_temporal_east2west_auc": 0.9777,
+      "spatio_temporal_east2west_f1": 0.932,
+      "spatio_temporal_east2west_mcc": 0.854
+    }
+  ],
+  "uncertainty_95ci_and_fold_stats": {
+    "AHP": {
+      "auc_95ci": [
+        0.8887,
+        0.9027
+      ],
+      "mcc_95ci": [
+        0.221,
+        0.2441
+      ],
+      "fold_auc_mean_std": "0.8801 +/- 0.0622",
+      "per_fold_aucs": [
+        0.972,
+        0.8064,
+        0.8928,
+        0.8424,
+        0.8867
+      ]
+    },
+    "SAW": {
+      "auc_95ci": [
+        0.9494,
+        0.9581
+      ],
+      "mcc_95ci": [
+        0.6677,
+        0.6922
+      ],
+      "fold_auc_mean_std": "0.9235 +/- 0.0527",
+      "per_fold_aucs": [
+        0.9873,
+        0.8571,
+        0.9483,
+        0.8825,
+        0.9421
+      ]
+    },
+    "TOPSIS": {
+      "auc_95ci": [
+        0.8635,
+        0.8787
+      ],
+      "mcc_95ci": [
+        0.1552,
+        0.1774
+      ],
+      "fold_auc_mean_std": "N/A",
+      "per_fold_aucs": null
+    },
+    "Random_Forest": {
+      "auc_95ci": [
+        0.9826,
+        0.9869
+      ],
+      "mcc_95ci": [
+        0.8673,
+        0.8875
+      ],
+      "fold_auc_mean_std": "0.9781 +/- 0.0155",
+      "per_fold_aucs": [
+        0.9981,
+        0.9602,
+        0.9854,
+        0.965,
+        0.9817
+      ]
+    },
+    "XGBoost": {
+      "auc_95ci": [
+        0.9847,
+        0.9885
+      ],
+      "mcc_95ci": [
+        0.8728,
+        0.893
+      ],
+      "fold_auc_mean_std": "0.9794 +/- 0.0159",
+      "per_fold_aucs": [
+        0.9981,
+        0.9725,
+        0.986,
+        0.9561,
+        0.9843
+      ]
+    },
+    "LightGBM": {
+      "auc_95ci": [
+        0.9818,
+        0.9861
+      ],
+      "mcc_95ci": [
+        0.8657,
+        0.8872
+      ],
+      "fold_auc_mean_std": "0.9750 +/- 0.0214",
+      "per_fold_aucs": [
+        0.9976,
+        0.9716,
+        0.9824,
+        0.9405,
+        0.983
+      ]
+    },
+    "Hybrid_MCDM_Ensemble": {
+      "auc_95ci": [
+        0.9844,
+        0.9881
+      ],
+      "mcc_95ci": [
+        0.8723,
+        0.8923
+      ],
+      "fold_auc_mean_std": "N/A",
+      "per_fold_aucs": null
+    }
+  },
+  "mcnemar_significance_tests": {
+    "XGBoost_vs_AHP": {
+      "n10": 3342,
+      "n01": 219,
+      "p_value": 0.0
+    },
+    "XGBoost_vs_SAW": {
+      "n10": 1190,
+      "n01": 203,
+      "p_value": 0.0
+    },
+    "XGBoost_vs_Random_Forest": {
+      "n10": 105,
+      "n01": 81,
+      "p_value": 0.091442
+    },
+    "XGBoost_vs_LightGBM": {
+      "n10": 72,
+      "n01": 45,
+      "p_value": 0.015864
+    }
+  }
+}

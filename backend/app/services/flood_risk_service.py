@@ -16,8 +16,11 @@ Phase 4.1 Scientific Validation & Corrections:
 import os
 import math
 import json
+import logging
 from pathlib import Path
 from typing import Dict, List, Any, Optional, Tuple
+
+logger = logging.getLogger(__name__)
 
 import numpy as np
 import tifffile
@@ -175,6 +178,26 @@ MANDAL_DEM_COVERAGE_PCT = {
 }
 
 
+MANDATORY_BASE_FILES = [
+    BASE_DIR / "data" / "processed" / "boundaries" / "lower_godavari_mandals.geojson",
+    BASE_DIR / "data" / "processed" / "rivers" / "lower_godavari_hydrorivers.geojson",
+    BASE_DIR / "data" / "raw" / "dem" / "Copernicus_DSM_COG_10_N17_00_E081_00_DEM.tif",
+    BASE_DIR / "data" / "raw" / "dem" / "Copernicus_DSM_COG_10_N17_00_E082_00_DEM.tif",
+    BASE_DIR / "data" / "raw" / "dem" / "Copernicus_DSM_COG_10_N16_00_E081_00_DEM.tif",
+    BASE_DIR / "data" / "raw" / "dem" / "Copernicus_DSM_COG_10_N16_00_E082_00_DEM.tif",
+    BASE_DIR / "data" / "processed" / "landcover" / "esa_worldcover_lower_godavari_50m.tif",
+    BASE_DIR / "data" / "processed" / "population" / "worldpop_lower_godavari_2020.tif",
+]
+
+
+class BaseAppDataMissingError(RuntimeError):
+    """Raised when mandatory boundary, HydroRIVERS, or DEM datasets are missing."""
+
+    def __init__(self, message: str, missing_files: Optional[List[str]] = None) -> None:
+        super().__init__(message)
+        self.missing_files = missing_files or []
+
+
 class FloodRiskAssessmentService:
     """
     Singleton service providing geospatial flood susceptibility, population exposure,
@@ -193,11 +216,62 @@ class FloodRiskAssessmentService:
             return
         self.ahp_matrix = AHP_PAIRWISE_MATRIX
         self.ahp_consistency_ratio = AHP_CONSISTENCY_RATIO
+        self._reset_empty_state()
         self._load_datasets()
-        self._initialized = True
+        self._initialized = self.data_ready
+
+    def _reset_empty_state(self):
+        self.mandals_geojson = {"type": "FeatureCollection", "features": []}
+        self.mandals_by_name: Dict[str, Dict[str, Any]] = {}
+        self.mandal_tree = None
+        self.all_river_geoms = []
+        self.river_geoms = []
+        self.major_river_geoms = []
+        self.river_tree = None
+        self.major_river_tree = None
+        self.dem_mosaic = None
+        self.slope_mosaic = None
+        self.wc_data = None
+        self.wp_data = None
+        self.healthcare_facilities = []
+        self.education_facilities = []
+        self.emergency_shelters = []
+        self.mandal_profiles: Dict[str, Dict[str, Any]] = {}
+        self.data_ready = False
+        self.missing_files: List[str] = []
+
+    @staticmethod
+    def get_missing_base_files() -> List[str]:
+        return [
+            p.relative_to(BASE_DIR).as_posix()
+            for p in MANDATORY_BASE_FILES
+            if not p.exists()
+        ]
+
+    def _require_ready(self):
+        if not self.data_ready:
+            self._load_datasets()
+            self._initialized = self.data_ready
+        if not self.data_ready:
+            raise BaseAppDataMissingError(
+                "Mandatory base application datasets (boundaries, HydroRIVERS, or DEM tiles) are missing. "
+                "Install PRAVAH360_Base_App_Data_v1.0.zip per README.md.",
+                missing_files=self.missing_files or self.get_missing_base_files(),
+            )
 
     def _load_datasets(self):
-        """Loads and pre-indexes all primary datasets."""
+        """Loads and pre-indexes all primary datasets safely without crashing startup if files are absent."""
+        missing = self.get_missing_base_files()
+        if missing:
+            self.missing_files = missing
+            self.data_ready = False
+            logger.warning(
+                "Base GIS/DEM datasets missing (%d files, e.g. %s); GIS/AHP endpoints will return 503 BASE_DATA_MISSING until installed.",
+                len(missing),
+                missing[0],
+            )
+            return
+
         # 1. Mandals Boundary GeoJSON
         mandals_path = BASE_DIR / "data" / "processed" / "boundaries" / "lower_godavari_mandals.geojson"
         with open(mandals_path, "r", encoding="utf-8") as f:
@@ -270,6 +344,8 @@ class FloodRiskAssessmentService:
 
         # Precompute mandal zonal profiles and perform cell-by-cell population overlay
         self._precompute_mandal_profiles()
+        self.missing_files = []
+        self.data_ready = True
 
     def _load_geojson_points(self, path: Path) -> List[Dict[str, Any]]:
         if not path.exists():
@@ -616,6 +692,7 @@ class FloodRiskAssessmentService:
 
     def assess_mandal_risk(self, mandal_name: str, weights: Optional[Dict[str, float]] = None) -> MandalRiskAssessment:
         """Computes explainable flood susceptibility assessment for a given mandal."""
+        self._require_ready()
         if mandal_name not in self.mandals_by_name:
             norm_q = mandal_name.lower().strip()
             if "rajamahendravaram" in norm_q or "rajahmundry" in norm_q:
@@ -803,6 +880,7 @@ class FloodRiskAssessmentService:
 
     def get_basin_assessment(self, weights: Optional[Dict[str, float]] = None) -> BasinRiskAssessmentSummary:
         """Returns comprehensive basin-wide assessment across all 21 mandals."""
+        self._require_ready()
         w = self._normalize_weights(weights or DEFAULT_WEIGHTS)
         mandals_list = [self.assess_mandal_risk(name, w) for name in self.mandals_by_name.keys()]
         
@@ -920,6 +998,7 @@ class FloodRiskAssessmentService:
         Evaluates flood susceptibility and contributing factors at an arbitrary point.
         Strictly preserves missing DEM and out-of-boundary queries without zero-filling or fabricating terrain scores.
         """
+        self._require_ready()
         pt = Point(lon, lat)
         w = self._normalize_weights(weights or DEFAULT_WEIGHTS)
 
@@ -1065,6 +1144,7 @@ class FloodRiskAssessmentService:
         """
         Runs sensitivity analysis comparing baseline model against 4 distinct weighting schemes.
         """
+        self._require_ready()
         baseline = self.get_basin_assessment()
         baseline_risk_map = {m.mandal_name: m.risk_level for m in baseline.mandals}
 
@@ -1124,6 +1204,7 @@ class FloodRiskAssessmentService:
 
     def generate_risk_geojson(self, weights: Optional[Dict[str, float]] = None) -> Dict[str, Any]:
         """Enriches the 21-mandal GeoJSON with complete Phase 4.1 audited risk and exposure properties."""
+        self._require_ready()
         assessment = self.get_basin_assessment(weights)
         mandal_lookup = {m.mandal_name: m for m in assessment.mandals}
 
@@ -1175,6 +1256,7 @@ class FloodRiskAssessmentService:
 
     def generate_infrastructure_geojson(self) -> Dict[str, Any]:
         """Returns all mapped infrastructure facilities classified by host mandal and exact point susceptibility."""
+        self._require_ready()
         features = []
         all_facilities = (
             [(f, "Healthcare") for f in self.healthcare_facilities] +

@@ -85,31 +85,48 @@ class LiveMonitoringService:
         )
         sources_status["GOOGLE_MAPS_WEATHER"] = weather_status
 
-        # 4. Open-Meteo High-Resolution Precipitation Stream (Public Fallback)
+        # 4. Open-Meteo High-Resolution Precipitation Stream (Real HTTP Probe)
+        om_status = "UNAVAILABLE"
+        om_code = None
+        om_success = None
+        om_err = None
+        try:
+            import urllib.request
+            om_url = "https://api.open-meteo.com/v1/forecast?latitude=16.78&longitude=81.88&current=precipitation&timezone=Asia%2FKolkata"
+            with urllib.request.urlopen(urllib.request.Request(om_url, headers={"User-Agent": "PRAVAH360/2.0"}), timeout=4) as resp:
+                om_code = resp.status
+                if om_code == 200:
+                    om_status = "AVAILABLE"
+                    om_success = now_iso
+        except Exception as exc:
+            om_err = str(exc)[:140]
+            om_status = "DEGRADED"
+
         open_meteo_status = SourceHealthStatus(
             source_id="OPEN_METEO_AP_STREAM",
             source_name="Open-Meteo ECMWF/GFS Precipitation Feed",
             category="RAINFALL",
-            status="AVAILABLE",
+            status=om_status,
             last_attempt_iso=now_iso,
-            last_success_iso=now_iso,
-            last_status_code=200,
-            records_count=24,
-            stale=False
+            last_success_iso=om_success,
+            last_status_code=om_code,
+            records_count=24 if om_status == "AVAILABLE" else 0,
+            stale=(om_status != "AVAILABLE"),
+            error_message=om_err,
         )
         sources_status["OPEN_METEO_AP_STREAM"] = open_meteo_status
 
-        # 5. Sentinel-1 Satellite Acquisition Catalogue
+        # 5. Sentinel-1 Satellite Acquisition Catalogue (2020-2024 Same-Track Pairs)
         s1_status = SourceHealthStatus(
             source_id="COPERNICUS_SENTINEL1",
             source_name="Copernicus Data Space Ecosystem (Sentinel-1)",
             category="SATELLITE",
             status="AVAILABLE",
             last_attempt_iso=now_iso,
-            last_success_iso="2022-07-16 00:00:00",
-            records_count=2,  # Track 129 peak flood + Track 92 baseline
+            last_success_iso="2024-09-08 00:00:00",
+            records_count=5,
             stale=False,
-            error_message="Historical crest product active (16 July 2022). Monitoring for new acquisitions."
+            error_message="Same-track Trk19+Trk92 Descending mosaics active (2020-2024 events)."
         )
         sources_status["COPERNICUS_SENTINEL1"] = s1_status
 

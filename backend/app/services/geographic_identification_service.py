@@ -146,11 +146,34 @@ class GeographicIdentificationService:
                 "precision_level": "None"
             }
 
+        if not self.mandal_tree and os.path.exists(self.mandal_geojson_path):
+            self._load_boundary_data()
+            self._cached_identify.cache_clear()
+
         # Check in memory cache for exact round coordinates
         return self._cached_identify(round(f_lat, 6), round(f_lon, 6))
 
     @lru_cache(maxsize=10000)
     def _cached_identify(self, lat: float, lon: float) -> Dict[str, Any]:
+        if not self.mandal_tree and not self.district_tree:
+            return {
+                "latitude": lat,
+                "longitude": lon,
+                "is_valid_coordinate": True,
+                "boundary_data_available": False,
+                "error": "BASE_DATA_MISSING",
+                "country": None,
+                "state": None,
+                "district": None,
+                "district_code": None,
+                "mandal": None,
+                "subdistrict_code": None,
+                "village": None,
+                "village_status": "Administrative boundary files not installed",
+                "formatted_location": "Boundary Data Missing (Install PRAVAH360_Base_App_Data_v1.0.zip)",
+                "within_study_area": False,
+                "precision_level": "Unavailable"
+            }
         point = Point(lon, lat)
 
         country = "India"

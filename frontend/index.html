@@ -1611,7 +1611,7 @@
 
         <button class="nav-item" data-workspace="help" id="navItemHelp">
 
-          <span class="nav-icon"><svg class="nav-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+          <span class="nav-icon"><svg class="nav-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
 
           <span class="nav-label">07 · Safety &amp; Guides</span>
 
@@ -2980,9 +2980,19 @@
                       <span class="layer-color-dot" style="background:#d97706;"></span>
 
                       <span class="layer-name">Ambiguous Wet Soil / Paddy</span>
-
                       <span class="layer-badge raster">Raster PNG</span>
-
+                    </label>
+                    <label class="layer-toggle-row">
+                      <input type="checkbox" id="chkLyrSar2024Jul">
+                      <span class="layer-color-dot" style="background:#7c3aed;"></span>
+                      <span class="layer-name">July 2024 Same-Track SAR (Trk19+92)</span>
+                      <span class="layer-badge raster">Raster PNG</span>
+                    </label>
+                    <label class="layer-toggle-row">
+                      <input type="checkbox" id="chkLyrSarRecurrent">
+                      <span class="layer-color-dot" style="background:#ea580c;"></span>
+                      <span class="layer-name">Multi-Event Flood Frequency (2020–2024)</span>
+                      <span class="layer-badge raster">Raster PNG</span>
                     </label>
 
                   </div>
@@ -3010,9 +3020,13 @@
                       <input type="checkbox" id="chkLyrSusceptibility" checked>
 
                       <span class="layer-name">Exploratory AHP Susceptibility</span>
-
                       <span class="layer-badge">Choropleth</span>
-
+                    </label>
+                    <label class="layer-toggle-row">
+                      <input type="checkbox" id="chkLyrHybridSusc">
+                      <span class="layer-color-dot" style="background:#dc2626;"></span>
+                      <span class="layer-name">Hybrid MCDM+XGBoost (165m Validated)</span>
+                      <span class="layer-badge raster">Raster PNG</span>
                     </label>
 
                     <div class="layer-opacity-control">
@@ -5879,7 +5893,7 @@
 
                     <li><strong>Sensor:</strong> Copernicus Sentinel-1A / 1B (SAR C-Band, 5.405 GHz)</li>
 
-                    <li><strong>Orbit:</strong> Track 129, Descending pass (16 July 2022 flood crest)</li>
+                    <li><strong>Orbit:</strong> Same-Track Descending Track 19 + Track 92 (2020–2024 monsoon events) &amp; Ascending Track 129 (16 July 2022 exploratory crest)</li>
 
                     <li><strong>Pre-processing:</strong> Thermal noise removal, orbit state vector correction, radiometric calibration (sigma nought), Range Doppler terrain correction.</li>
 
@@ -6021,15 +6035,12 @@
 
                     <li><strong>No Fabricated Depth:</strong> Water depth is only presented where calibrated river gauge sensors exist; no synthetic depths are fabricated.</li>
 
-                    <li><strong>Data Attribution:</strong> GADM v4.1 administrative boundaries, Copernicus DEM, ESA WorldCover, WorldPop, IMD, CWC, and NDMA SACHET.</li>
-
+                    <li><strong>Data Attribution:</strong> GADM v4.1 administrative boundaries, Copernicus DEM, ESA WorldCover, SoilGrids, CHIRPS, JRC GSW, WorldPop, OpenStreetMap, CWC benchmarks, and NDMA SACHET.</li>
                   </ul>
-
                 </div>
-
               </div>
-
             </div>
+            <div id="researchLiveAnalyticsContainer" class="research-grid" style="margin-top:16px;"></div>
 
           </div>
 
@@ -6254,6 +6265,7 @@
   <script src="/static/translations.js"></script>
   <script src="/static/voice_assistant.js"></script>
   <script src="/static/app.js?v=20261103_scroll_reg"></script>
+  <script src="/static/research_panel.js?v=20261216"></script>
 
 
 
@@ -6581,7 +6593,7 @@
         <button type="button" onclick="document.getElementById('modelPerformanceModal').style.display='none'" style="background:none; border:none; color:#fff; font-size:24px; cursor:pointer;">&times;</button>
       </div>
 
-      <div style="padding:24px;" id="modelValidationContent">
+      <div style="padding:24px; color:#0f172a;" id="modelValidationContent">
         <div style="text-align:center; padding:30px; color:#94a3b8;">Loading independent validation metrics...</div>
       </div>
     </div>

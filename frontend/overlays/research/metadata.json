@@ -1,0 +1,22 @@
+{
+  "bounds": [
+    [
+      16.2995,
+      80.84
+    ],
+    [
+      18.02,
+      82.6205
+    ]
+  ],
+  "overlays": [
+    "hybrid_susceptibility.png",
+    "xgboost_susceptibility.png",
+    "ahp_8factor_susceptibility.png",
+    "sar_2020_aug.png",
+    "sar_2022_jul.png",
+    "sar_2023_jul.png",
+    "sar_2024_jul.png",
+    "sar_recurrent_frequency.png"
+  ]
+}

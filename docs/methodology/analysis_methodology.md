@@ -22,28 +22,27 @@ Where:
 ### 2.1 Authoritative 5×5 Pairwise Comparison Matrix
 The reciprocal judgment matrix was established reflecting Lower Godavari alluvial floodplain dynamics:
 
-| Criterion | Elevation ($C_1$) | Slope ($C_2$) | Distance to River ($C_3$) | Land Cover ($C_4$) | Drainage Density ($C_5$) |
+| Criterion | Elevation ($C_1$) | River Proximity ($C_2$) | Slope ($C_3$) | Land Cover ($C_4$) | Historical Hazard ($C_5$) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Elevation ($C_1$)** | 1.000 | 1.000 | 2.000 | 3.000 | 3.000 |
-| **Slope ($C_2$)** | 1.000 | 1.000 | 2.000 | 3.000 | 3.000 |
-| **Distance to River ($C_3$)** | 0.500 | 0.500 | 1.000 | 2.000 | 2.000 |
-| **Land Cover ($C_4$)** | 0.333 | 0.333 | 0.500 | 1.000 | 1.000 |
-| **Drainage Density ($C_5$)** | 0.333 | 0.333 | 0.500 | 1.000 | 1.000 |
+| **Elevation ($C_1$)** | 1.000 | 1.000 | 1.250 | 1.667 | 1.667 |
+| **River Proximity ($C_2$)** | 1.000 | 1.000 | 1.250 | 1.667 | 1.667 |
+| **Slope ($C_3$)** | 0.800 | 0.800 | 1.000 | 1.333 | 1.333 |
+| **Land Cover ($C_4$)** | 0.600 | 0.600 | 0.750 | 1.000 | 1.000 |
+| **Historical Hazard ($C_5$)** | 0.600 | 0.600 | 0.750 | 1.000 | 1.000 |
 
 ### 2.2 Mathematical Weights & Consistency Verification
 1. **Eigenvector Weights ($w_i$):**
-   - Elevation: **0.3125** (31.25%)
-   - Slope: **0.3125** (31.25%)
-   - Distance to River: **0.1875** (18.75%)
-   - Land Cover (Infiltration): **0.0938** (9.38%)
-   - Drainage Density: **0.0938** (9.38%)
+   - Elevation: **0.2500** (25.00%)
+   - River Proximity: **0.2500** (25.00%)
+   - Slope: **0.2000** (20.00%)
+   - Land Cover: **0.1500** (15.00%)
+   - Historical Hazard: **0.1500** (15.00%)
    - **Sum of Weights:** **1.0000** (100.0%)
 
 2. **Consistency Metrics:**
-   - Principal Eigenvalue ($\lambda_{\max}$): **5.0005**
-   - Consistency Index ($\text{CI} = \frac{\lambda_{\max} - n}{n - 1}$): **0.0001**
+   - Consistency Index ($\text{CI} = \frac{\lambda_{\max} - n}{n - 1}$): **0.00015**
    - Random Index ($\text{RI}$ for $n=5$): **1.12**
-   - **Consistency Ratio ($\text{CR} = \frac{\text{CI}}{\text{RI}}$):** **0.0001** ($< 0.10$, indicating high mathematical consistency).
+   - **Consistency Ratio ($\text{CR} = \frac{\text{CI}}{\text{RI}}$):** **0.000134** ($< 0.10$, measuring judgment-matrix consistency rather than predictive accuracy).
 
 ---
 

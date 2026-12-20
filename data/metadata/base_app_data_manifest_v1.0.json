@@ -1,0 +1,64 @@
+{
+  "archive_name": "PRAVAH360_Base_App_Data_v1.0.zip",
+  "release_tag": "base-app-data-v1.0 (not yet uploaded to GitHub Releases)",
+  "archive_size_bytes": 129243801,
+  "archive_size_mb": 123.26,
+  "archive_sha256": "66899501b5ac681e0a29082664fcbc09328e02ceffb32ac2b73669b9193eb886",
+  "file_count": 9,
+  "files": [
+    {
+      "kind": "geojson",
+      "path": "data/processed/boundaries/lower_godavari_mandals.geojson",
+      "size_bytes": 272883,
+      "sha256": "db852c4850bd21a497fac0acd0e3c807f919a96f247913d128938887ed9565d1"
+    },
+    {
+      "kind": "geojson",
+      "path": "data/processed/boundaries/andhra_pradesh_districts.geojson",
+      "size_bytes": 686693,
+      "sha256": "50142e7fd94c6b6637e90ece6a22d798d360117d3ed122fc8b458e07605aad88"
+    },
+    {
+      "kind": "geojson",
+      "path": "data/processed/boundaries/lower_godavari_districts.geojson",
+      "size_bytes": 80580,
+      "sha256": "32caeccba1abb4eab584405d09032dcaf377ea6be9dc8c8c3cee32af1712a5aa"
+    },
+    {
+      "kind": "geojson",
+      "path": "data/processed/boundaries/lower_godavari_study_area.geojson",
+      "size_bytes": 750,
+      "sha256": "ee333cc0aaa65ef1376ad640040104262c85bc41a12c00da41ec792772e4e69e"
+    },
+    {
+      "kind": "geojson",
+      "path": "data/processed/rivers/lower_godavari_hydrorivers.geojson",
+      "size_bytes": 1338346,
+      "sha256": "cc1920baf6c9e6a226add8e0e6d07517c856b021fb3b4e09cb3a0e1fd349fca3"
+    },
+    {
+      "kind": "tif",
+      "path": "data/raw/dem/Copernicus_DSM_COG_10_N16_00_E081_00_DEM.tif",
+      "size_bytes": 35835147,
+      "sha256": "9eaabe87202bd85af7591139b46a5f50ff7691262ccda5182a886639b05e5112"
+    },
+    {
+      "kind": "tif",
+      "path": "data/raw/dem/Copernicus_DSM_COG_10_N16_00_E082_00_DEM.tif",
+      "size_bytes": 8276418,
+      "sha256": "5bf1b90253d55f7f378d931ee793d669f5fa2349d19615827e28a65bcc926a4a"
+    },
+    {
+      "kind": "tif",
+      "path": "data/raw/dem/Copernicus_DSM_COG_10_N17_00_E081_00_DEM.tif",
+      "size_bytes": 47341832,
+      "sha256": "1fec578795c797d4362aa34385d098b7d383acc74fd17916b554b80cc7526248"
+    },
+    {
+      "kind": "tif",
+      "path": "data/raw/dem/Copernicus_DSM_COG_10_N17_00_E082_00_DEM.tif",
+      "size_bytes": 37750448,
+      "sha256": "7959862a0f0dc6fb742d37dedd3dc47754a9dc32272dd3dae4c8d89b99095026"
+    }
+  ]
+}

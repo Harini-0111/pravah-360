@@ -1,0 +1,1370 @@
+{
+  "generated_utc": "2026-12-16T16:20:53.440736+00:00",
+  "study_area": "Lower Godavari Basin (21 GADM v4.1 Mandals, Andhra Pradesh, India)",
+  "crs": "EPSG:4326",
+  "pixel_size_deg": 0.0015,
+  "approx_resolution_m": 165,
+  "bbox_west_south_east_north": [
+    80.84,
+    16.3,
+    82.62,
+    18.02
+  ],
+  "crs_transform": [
+    0.0015,
+    0.0,
+    80.84,
+    0.0,
+    -0.0015,
+    18.02
+  ],
+  "static_layers": {
+    "terrain_hydro": {
+      "provider": "Copernicus DEM GLO-30 & MERIT Hydro v1.0.1 (Yamazaki et al.)",
+      "source_ids": [
+        "COPERNICUS/DEM/GLO30",
+        "MERIT/Hydro/v1_0_1"
+      ],
+      "path": "data/research/rasters/terrain_hydro.tif",
+      "bands": [
+        "elevation",
+        "slope",
+        "aspect",
+        "curvature",
+        "hand",
+        "upa_log",
+        "twi",
+        "spi"
+      ],
+      "shape": [
+        1147,
+        1187,
+        8
+      ],
+      "dtype": "float32",
+      "size_bytes": 43772100,
+      "sha256": "e8d647206da82d9c9b8b12923077509ffb8e9d20f9419e026cb412a4176af876",
+      "nan_pct": 0.0,
+      "band_statistics_inside_21_mandals": [
+        {
+          "band": "elevation",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.0,
+          "min": -4.5,
+          "p05": 2.1901,
+          "median": 41.1299,
+          "mean": 130.9091,
+          "p95": 593.4756,
+          "max": 1305.8247
+        },
+        {
+          "band": "slope",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.0,
+          "min": 0.0,
+          "p05": 0.0574,
+          "median": 0.8526,
+          "mean": 3.8053,
+          "p95": 20.8242,
+          "max": 46.3749
+        },
+        {
+          "band": "aspect",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.0,
+          "min": -0.0,
+          "p05": 18.0429,
+          "median": 172.1889,
+          "mean": 176.2911,
+          "p95": 338.1122,
+          "max": 359.9992
+        },
+        {
+          "band": "curvature",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.0,
+          "min": -122.129,
+          "p05": -22.5354,
+          "median": -0.2321,
+          "mean": -0.0076,
+          "p95": 24.7901,
+          "max": 169.1395
+        },
+        {
+          "band": "hand",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.0,
+          "min": 0.0,
+          "p05": 0.0,
+          "median": 2.8,
+          "mean": 22.0427,
+          "p95": 132.5,
+          "max": 820.3
+        },
+        {
+          "band": "upa_log",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.013,
+          "min": 0.0081,
+          "p05": 0.0081,
+          "median": 0.0162,
+          "mean": 0.2044,
+          "p95": 1.0388,
+          "max": 12.6377
+        },
+        {
+          "band": "twi",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.013,
+          "min": 4.5025,
+          "p05": 5.9692,
+          "median": 9.4818,
+          "mean": 9.8148,
+          "p95": 14.942,
+          "max": 28.8611
+        },
+        {
+          "band": "spi",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.013,
+          "min": 0.0866,
+          "p05": 0.1547,
+          "median": 1.523,
+          "mean": 2.1956,
+          "p95": 5.899,
+          "max": 20.3206
+        }
+      ]
+    },
+    "landcover_soil_water": {
+      "provider": "ESA WorldCover v200 (2021), ISRIC SoilGrids v2.0, JRC Global Surface Water v1.4",
+      "source_ids": [
+        "ESA/WorldCover/v200",
+        "projects/soilgrids-isric/*",
+        "JRC/GSW1_4/GlobalSurfaceWater"
+      ],
+      "path": "data/research/rasters/landcover_soil_water.tif",
+      "bands": [
+        "lulc",
+        "tree_frac",
+        "crop_frac",
+        "built_frac",
+        "water_frac",
+        "clay_pct",
+        "sand_pct",
+        "bulk_density",
+        "jrc_occurrence",
+        "jrc_seasonality"
+      ],
+      "shape": [
+        1147,
+        1187,
+        10
+      ],
+      "dtype": "float32",
+      "size_bytes": 54664076,
+      "sha256": "a76f188ac1175154b0de4d12784740b1cedf3c987893f5fea1781f5f2a2f071c",
+      "nan_pct": 0.0,
+      "band_statistics_inside_21_mandals": [
+        {
+          "band": "lulc",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.0,
+          "min": 10.0,
+          "p05": 10.0,
+          "median": 10.0,
+          "mean": 27.844,
+          "p95": 80.0,
+          "max": 95.0
+        },
+        {
+          "band": "tree_frac",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.0,
+          "min": 0.0,
+          "p05": 0.0,
+          "median": 1.0,
+          "mean": 0.5089,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        {
+          "band": "crop_frac",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.0,
+          "min": 0.0,
+          "p05": 0.0,
+          "median": 0.0,
+          "mean": 0.3515,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        {
+          "band": "built_frac",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.0,
+          "min": 0.0,
+          "p05": 0.0,
+          "median": 0.0,
+          "mean": 0.0254,
+          "p95": 0.0,
+          "max": 1.0
+        },
+        {
+          "band": "water_frac",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.0,
+          "min": 0.0,
+          "p05": 0.0,
+          "median": 0.0,
+          "mean": 0.0525,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        {
+          "band": "clay_pct",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 9.181,
+          "min": 21.0,
+          "p05": 25.4,
+          "median": 28.7,
+          "mean": 28.7577,
+          "p95": 32.4,
+          "max": 37.1
+        },
+        {
+          "band": "sand_pct",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 9.181,
+          "min": 27.9,
+          "p05": 34.2,
+          "median": 39.6,
+          "mean": 39.3579,
+          "p95": 43.9,
+          "max": 49.4
+        },
+        {
+          "band": "bulk_density",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 9.167,
+          "min": 0.79,
+          "p05": 1.17,
+          "median": 1.32,
+          "mean": 1.2991,
+          "p95": 1.38,
+          "max": 1.45
+        },
+        {
+          "band": "jrc_occurrence",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.0,
+          "min": 0.0,
+          "p05": 0.0,
+          "median": 0.0,
+          "mean": 3.9555,
+          "p95": 31.0,
+          "max": 100.0
+        },
+        {
+          "band": "jrc_seasonality",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.0,
+          "min": 0.0,
+          "p05": 0.0,
+          "median": 0.0,
+          "mean": 0.7406,
+          "p95": 6.0,
+          "max": 12.0
+        }
+      ]
+    },
+    "rainfall_chirps": {
+      "provider": "UCSB CHIRPS Daily v2.0 (~5.5 km native)",
+      "source_ids": [
+        "UCSB-CHG/CHIRPS/DAILY"
+      ],
+      "path": "data/research/rasters/rainfall_chirps.tif",
+      "bands": [
+        "rain_annual_mean_mm",
+        "rain_monsoon_mean_mm",
+        "rain_2020_aug_mm",
+        "rain_2022_jul_mm",
+        "rain_2023_jul_mm",
+        "rain_2024_jul_mm",
+        "rain_2024_sep_mm"
+      ],
+      "shape": [
+        1147,
+        1187,
+        7
+      ],
+      "dtype": "float32",
+      "size_bytes": 38326208,
+      "sha256": "08540119cad4e219e2a4d70b7036dde90c5c8f046ba501cc54cd8e09e801354c",
+      "nan_pct": 0.0,
+      "band_statistics_inside_21_mandals": [
+        {
+          "band": "rain_annual_mean_mm",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.0,
+          "min": 1025.5895,
+          "p05": 1103.1732,
+          "median": 1257.9816,
+          "mean": 1301.6333,
+          "p95": 1627.6921,
+          "max": 1832.0422
+        },
+        {
+          "band": "rain_monsoon_mean_mm",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.0,
+          "min": 648.429,
+          "p05": 704.1475,
+          "median": 912.092,
+          "mean": 940.903,
+          "p95": 1257.2977,
+          "max": 1477.3499
+        },
+        {
+          "band": "rain_2020_aug_mm",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.024,
+          "min": 110.2298,
+          "p05": 137.9262,
+          "median": 214.9292,
+          "mean": 240.1935,
+          "p95": 445.6303,
+          "max": 622.1295
+        },
+        {
+          "band": "rain_2022_jul_mm",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.024,
+          "min": 139.4806,
+          "p05": 156.124,
+          "median": 237.6602,
+          "mean": 232.5512,
+          "p95": 296.1172,
+          "max": 342.6908
+        },
+        {
+          "band": "rain_2023_jul_mm",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.024,
+          "min": 153.8479,
+          "p05": 170.4462,
+          "median": 231.4861,
+          "mean": 249.6901,
+          "p95": 406.2896,
+          "max": 467.2845
+        },
+        {
+          "band": "rain_2024_jul_mm",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.024,
+          "min": 139.2478,
+          "p05": 170.9928,
+          "median": 236.5991,
+          "mean": 244.158,
+          "p95": 336.6812,
+          "max": 371.924
+        },
+        {
+          "band": "rain_2024_sep_mm",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.024,
+          "min": 195.4126,
+          "p05": 227.733,
+          "median": 285.0997,
+          "mean": 292.1201,
+          "p95": 383.6277,
+          "max": 487.5981
+        }
+      ]
+    },
+    "sentinel2_optical": {
+      "provider": "Copernicus Sentinel-2 SR Harmonized",
+      "source_ids": [
+        "COPERNICUS/S2_SR_HARMONIZED"
+      ],
+      "scenes_metadata": {
+        "dry_scene_count": 148,
+        "dry_window": "2022-02-01 to 2022-05-31",
+        "post2022_scene_count": 22,
+        "post2022_window": "2022-07-12 to 2022-08-05"
+      },
+      "path": "data/research/rasters/sentinel2_optical.tif",
+      "bands": [
+        "ndvi_dry",
+        "ndwi_dry",
+        "mndwi_dry",
+        "ndbi_dry",
+        "mndwi_post2022"
+      ],
+      "shape": [
+        1147,
+        1187,
+        5
+      ],
+      "dtype": "float32",
+      "size_bytes": 27434216,
+      "sha256": "50afa566f59f6adfd4b660dfca0a6f75f1656e9b88de5a645ef4549e23d8d3ad",
+      "nan_pct": 0.0,
+      "band_statistics_inside_21_mandals": [
+        {
+          "band": "ndvi_dry",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.0,
+          "min": -0.6348,
+          "p05": 0.1811,
+          "median": 0.5603,
+          "mean": 0.5284,
+          "p95": 0.7764,
+          "max": 0.8986
+        },
+        {
+          "band": "ndwi_dry",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.0,
+          "min": -0.8139,
+          "p05": -0.6974,
+          "median": -0.5557,
+          "mean": -0.5137,
+          "p95": -0.1422,
+          "max": 0.7117
+        },
+        {
+          "band": "mndwi_dry",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.0,
+          "min": -0.7337,
+          "p05": -0.6024,
+          "median": -0.4838,
+          "mean": -0.4281,
+          "p95": -0.0012,
+          "max": 0.7978
+        },
+        {
+          "band": "ndbi_dry",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 0.0,
+          "min": -0.7334,
+          "p05": -0.4076,
+          "median": -0.0889,
+          "mean": -0.1126,
+          "p95": 0.1205,
+          "max": 0.3869
+        },
+        {
+          "band": "mndwi_post2022",
+          "shape": [
+            1147,
+            1187
+          ],
+          "inside_nan_pct": 21.477,
+          "min": -0.7582,
+          "p05": -0.5209,
+          "median": -0.2715,
+          "mean": -0.1859,
+          "p95": 0.342,
+          "max": 0.9487
+        }
+      ]
+    }
+  },
+  "sentinel1_events": {
+    "2020_aug": {
+      "event_id": "2020_aug",
+      "label": "August 2020 Godavari Flood",
+      "status": "OK",
+      "pre_window": [
+        "2020-05-15",
+        "2020-06-25"
+      ],
+      "post_window": [
+        "2020-08-10",
+        "2020-08-26"
+      ],
+      "matched_tracks": [
+        {
+          "orbit_pass": "DESCENDING",
+          "relative_orbit": 19,
+          "n_pre": 6,
+          "n_post": 4
+        },
+        {
+          "orbit_pass": "DESCENDING",
+          "relative_orbit": 92,
+          "n_pre": 6,
+          "n_post": 2
+        }
+      ],
+      "pre_scene_ids": [
+        "S1A_IW_GRDH_1SDV_20200520T002213_20200520T002238_032641_03C7D2_2963",
+        "S1A_IW_GRDH_1SDV_20200520T002238_20200520T002308_032641_03C7D2_0A4F",
+        "S1A_IW_GRDH_1SDV_20200525T003020_20200525T003045_032714_03CA18_721E",
+        "S1A_IW_GRDH_1SDV_20200525T003045_20200525T003110_032714_03CA18_5E32",
+        "S1A_IW_GRDH_1SDV_20200601T002214_20200601T002239_032816_03CD18_2E3A",
+        "S1A_IW_GRDH_1SDV_20200601T002239_20200601T002309_032816_03CD18_6B6A",
+        "S1A_IW_GRDH_1SDV_20200606T003020_20200606T003045_032889_03CF43_DB26",
+        "S1A_IW_GRDH_1SDV_20200606T003045_20200606T003110_032889_03CF43_B0A1",
+        "S1A_IW_GRDH_1SDV_20200613T002215_20200613T002240_032991_03D249_359B",
+        "S1A_IW_GRDH_1SDV_20200613T002240_20200613T002309_032991_03D249_4431",
+        "S1A_IW_GRDH_1SDV_20200618T003021_20200618T003046_033064_03D488_7583",
+        "S1A_IW_GRDH_1SDV_20200618T003046_20200618T003111_033064_03D488_5DDE"
+      ],
+      "post_scene_ids": [
+        "S1A_IW_GRDH_1SDV_20200812T002218_20200812T002243_033866_03ED6B_E077",
+        "S1A_IW_GRDH_1SDV_20200812T002243_20200812T002313_033866_03ED6B_9614",
+        "S1A_IW_GRDH_1SDV_20200817T003025_20200817T003050_033939_03EFF9_E0C7",
+        "S1A_IW_GRDH_1SDV_20200817T003050_20200817T003115_033939_03EFF9_5A2C",
+        "S1A_IW_GRDH_1SDV_20200824T002219_20200824T002244_034041_03F395_41AC",
+        "S1A_IW_GRDH_1SDV_20200824T002244_20200824T002314_034041_03F395_0A74"
+      ],
+      "raster": {
+        "path": "data/research/rasters/s1_events/s1_2020_aug.tif",
+        "bands": [
+          "vv_pre",
+          "vh_pre",
+          "vv_post",
+          "vh_post",
+          "dvv",
+          "dvh"
+        ],
+        "shape": [
+          1147,
+          1187,
+          6
+        ],
+        "dtype": "float32",
+        "size_bytes": 32880156,
+        "sha256": "9f6f5c435c38a539fd220f57fc67b46d1aecd3ab48c45514dcdf7666c98d87d9",
+        "nan_pct": 0.0,
+        "band_statistics_inside_21_mandals": [
+          {
+            "band": "vv_pre",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -40.6628,
+            "p05": -13.8802,
+            "median": -9.2215,
+            "mean": -9.331,
+            "p95": -5.3251,
+            "max": 13.1268
+          },
+          {
+            "band": "vh_pre",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -45.824,
+            "p05": -21.5308,
+            "median": -16.0795,
+            "mean": -16.4583,
+            "p95": -12.1834,
+            "max": 2.7789
+          },
+          {
+            "band": "vv_post",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -36.9396,
+            "p05": -15.6027,
+            "median": -8.712,
+            "mean": -9.2465,
+            "p95": -4.7177,
+            "max": 14.2358
+          },
+          {
+            "band": "vh_post",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -37.063,
+            "p05": -23.8183,
+            "median": -15.669,
+            "mean": -16.5037,
+            "p95": -11.9377,
+            "max": 2.0756
+          },
+          {
+            "band": "dvv",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -25.9185,
+            "p05": -3.5441,
+            "median": 0.2978,
+            "mean": 0.0839,
+            "p95": 2.9212,
+            "max": 16.7045
+          },
+          {
+            "band": "dvh",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -24.1427,
+            "p05": -4.4141,
+            "median": 0.1522,
+            "mean": -0.0461,
+            "p95": 3.3332,
+            "max": 17.4344
+          }
+        ]
+      }
+    },
+    "2022_jul": {
+      "event_id": "2022_jul",
+      "label": "July 2022 Major Godavari Flood",
+      "status": "OK",
+      "pre_window": [
+        "2022-05-20",
+        "2022-06-25"
+      ],
+      "post_window": [
+        "2022-07-12",
+        "2022-07-24"
+      ],
+      "matched_tracks": [
+        {
+          "orbit_pass": "DESCENDING",
+          "relative_orbit": 19,
+          "n_pre": 6,
+          "n_post": 2
+        },
+        {
+          "orbit_pass": "DESCENDING",
+          "relative_orbit": 92,
+          "n_pre": 6,
+          "n_post": 2
+        }
+      ],
+      "pre_scene_ids": [
+        "S1A_IW_GRDH_1SDV_20220522T002225_20220522T002250_043316_052C39_1CDB",
+        "S1A_IW_GRDH_1SDV_20220522T002250_20220522T002320_043316_052C39_E6CE",
+        "S1A_IW_GRDH_1SDV_20220527T003031_20220527T003056_043389_052E6F_E07B",
+        "S1A_IW_GRDH_1SDV_20220527T003056_20220527T003121_043389_052E6F_8EEF",
+        "S1A_IW_GRDH_1SDV_20220603T002226_20220603T002251_043491_053160_79B1",
+        "S1A_IW_GRDH_1SDV_20220603T002251_20220603T002321_043491_053160_7160",
+        "S1A_IW_GRDH_1SDV_20220608T003033_20220608T003058_043564_0533A0_FABD",
+        "S1A_IW_GRDH_1SDV_20220608T003058_20220608T003123_043564_0533A0_1213",
+        "S1A_IW_GRDH_1SDV_20220615T002227_20220615T002252_043666_05369A_4633",
+        "S1A_IW_GRDH_1SDV_20220615T002252_20220615T002321_043666_05369A_742C",
+        "S1A_IW_GRDH_1SDV_20220620T003033_20220620T003058_043739_0538D3_DB11",
+        "S1A_IW_GRDH_1SDV_20220620T003058_20220620T003123_043739_0538D3_D7E0"
+      ],
+      "post_scene_ids": [
+        "S1A_IW_GRDH_1SDV_20220714T003035_20220714T003100_044089_054346_9B2C",
+        "S1A_IW_GRDH_1SDV_20220714T003100_20220714T003125_044089_054346_63A0",
+        "S1A_IW_GRDH_1SDV_20220721T002233_20220721T002258_044191_05464D_E267",
+        "S1A_IW_GRDH_1SDV_20220721T002258_20220721T002324_044191_05464D_8E48"
+      ],
+      "raster": {
+        "path": "data/research/rasters/s1_events/s1_2022_jul.tif",
+        "bands": [
+          "vv_pre",
+          "vh_pre",
+          "vv_post",
+          "vh_post",
+          "dvv",
+          "dvh"
+        ],
+        "shape": [
+          1147,
+          1187,
+          6
+        ],
+        "dtype": "float32",
+        "size_bytes": 32880156,
+        "sha256": "2b39fadc7314d117192babd0df99820f1153a28aa81301c58d4ab59938ad1f81",
+        "nan_pct": 0.0,
+        "band_statistics_inside_21_mandals": [
+          {
+            "band": "vv_pre",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -28.6492,
+            "p05": -13.863,
+            "median": -9.0882,
+            "mean": -9.2553,
+            "p95": -5.4363,
+            "max": 15.1938
+          },
+          {
+            "band": "vh_pre",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -33.3281,
+            "p05": -21.3832,
+            "median": -15.8761,
+            "mean": -16.3091,
+            "p95": -12.505,
+            "max": 2.0392
+          },
+          {
+            "band": "vv_post",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -27.4845,
+            "p05": -15.5039,
+            "median": -8.3237,
+            "mean": -9.0666,
+            "p95": -4.6101,
+            "max": 13.6833
+          },
+          {
+            "band": "vh_post",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -39.1884,
+            "p05": -24.2107,
+            "median": -15.2738,
+            "mean": -16.41,
+            "p95": -11.9251,
+            "max": 1.1912
+          },
+          {
+            "band": "dvv",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -17.4961,
+            "p05": -3.7177,
+            "median": 0.4763,
+            "mean": 0.1887,
+            "p95": 2.8886,
+            "max": 16.3376
+          },
+          {
+            "band": "dvh",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -22.0545,
+            "p05": -5.0861,
+            "median": 0.3741,
+            "mean": -0.101,
+            "p95": 2.8328,
+            "max": 14.2928
+          }
+        ]
+      }
+    },
+    "2022_jul_asc129": {
+      "event_id": "2022_jul_asc129",
+      "label": "July 2022 Same-Track Ascending Trk129",
+      "status": "SKIPPED_NO_MATCHED_BASELINE",
+      "pre_window": [
+        "2022-05-15",
+        "2022-06-25"
+      ],
+      "post_window": [
+        "2022-07-12",
+        "2022-07-20"
+      ],
+      "matched_tracks": [],
+      "pre_scene_ids": [],
+      "post_scene_ids": [],
+      "raster": null
+    },
+    "2023_jul": {
+      "event_id": "2023_jul",
+      "label": "July 2023 Godavari Flood",
+      "status": "OK",
+      "pre_window": [
+        "2023-05-15",
+        "2023-06-25"
+      ],
+      "post_window": [
+        "2023-07-20",
+        "2023-08-05"
+      ],
+      "matched_tracks": [
+        {
+          "orbit_pass": "DESCENDING",
+          "relative_orbit": 19,
+          "n_pre": 8,
+          "n_post": 2
+        },
+        {
+          "orbit_pass": "DESCENDING",
+          "relative_orbit": 92,
+          "n_pre": 6,
+          "n_post": 4
+        }
+      ],
+      "pre_scene_ids": [
+        "S1A_IW_GRDH_1SDV_20230517T002234_20230517T002259_048566_05D771_BABA",
+        "S1A_IW_GRDH_1SDV_20230517T002259_20230517T002325_048566_05D771_B8E3",
+        "S1A_IW_GRDH_1SDV_20230522T003040_20230522T003105_048639_05D99B_D8FA",
+        "S1A_IW_GRDH_1SDV_20230522T003105_20230522T003130_048639_05D99B_9DAA",
+        "S1A_IW_GRDH_1SDV_20230529T002235_20230529T002300_048741_05DCA2_5F58",
+        "S1A_IW_GRDH_1SDV_20230529T002300_20230529T002326_048741_05DCA2_FBB4",
+        "S1A_IW_GRDH_1SDV_20230603T003041_20230603T003106_048814_05DECD_5AAC",
+        "S1A_IW_GRDH_1SDV_20230603T003106_20230603T003131_048814_05DECD_4B29",
+        "S1A_IW_GRDH_1SDV_20230610T002235_20230610T002300_048916_05E1E8_DC10",
+        "S1A_IW_GRDH_1SDV_20230610T002300_20230610T002326_048916_05E1E8_A3C1",
+        "S1A_IW_GRDH_1SDV_20230615T003042_20230615T003107_048989_05E428_E9A1",
+        "S1A_IW_GRDH_1SDV_20230615T003107_20230615T003132_048989_05E428_9F36",
+        "S1A_IW_GRDH_1SDV_20230622T002235_20230622T002300_049091_05E73F_DBFF",
+        "S1A_IW_GRDH_1SDV_20230622T002300_20230622T002326_049091_05E73F_3036"
+      ],
+      "post_scene_ids": [
+        "S1A_IW_GRDH_1SDV_20230721T003044_20230721T003109_049514_05F431_A936",
+        "S1A_IW_GRDH_1SDV_20230721T003109_20230721T003134_049514_05F431_E9C8",
+        "S1A_IW_GRDH_1SDV_20230728T002238_20230728T002303_049616_05F75F_F5CC",
+        "S1A_IW_GRDH_1SDV_20230728T002303_20230728T002329_049616_05F75F_0923",
+        "S1A_IW_GRDH_1SDV_20230802T003044_20230802T003109_049689_05F99E_F059",
+        "S1A_IW_GRDH_1SDV_20230802T003109_20230802T003134_049689_05F99E_F15D"
+      ],
+      "raster": {
+        "path": "data/research/rasters/s1_events/s1_2023_jul.tif",
+        "bands": [
+          "vv_pre",
+          "vh_pre",
+          "vv_post",
+          "vh_post",
+          "dvv",
+          "dvh"
+        ],
+        "shape": [
+          1147,
+          1187,
+          6
+        ],
+        "dtype": "float32",
+        "size_bytes": 32880156,
+        "sha256": "10ae642a580c9f733e6906e09967c0f76e2b41dc800d3e5701cb635a0e8b03a4",
+        "nan_pct": 0.0,
+        "band_statistics_inside_21_mandals": [
+          {
+            "band": "vv_pre",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -27.8862,
+            "p05": -14.1772,
+            "median": -9.1776,
+            "mean": -9.3196,
+            "p95": -5.4778,
+            "max": 12.3827
+          },
+          {
+            "band": "vh_pre",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -35.7323,
+            "p05": -21.1606,
+            "median": -15.7979,
+            "mean": -16.1656,
+            "p95": -12.4654,
+            "max": 1.7656
+          },
+          {
+            "band": "vv_post",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -36.7672,
+            "p05": -15.3543,
+            "median": -8.5983,
+            "mean": -9.2126,
+            "p95": -4.5236,
+            "max": 15.1034
+          },
+          {
+            "band": "vh_post",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -43.3684,
+            "p05": -24.4602,
+            "median": -15.5544,
+            "mean": -16.7007,
+            "p95": -11.7271,
+            "max": 0.8725
+          },
+          {
+            "band": "dvv",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -22.2895,
+            "p05": -3.7197,
+            "median": 0.4146,
+            "mean": 0.1078,
+            "p95": 2.6029,
+            "max": 21.0188
+          },
+          {
+            "band": "dvh",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -15.3403,
+            "p05": -5.8534,
+            "median": 0.1258,
+            "mean": -0.5343,
+            "p95": 2.2062,
+            "max": 17.8752
+          }
+        ]
+      }
+    },
+    "2024_jul": {
+      "event_id": "2024_jul",
+      "label": "July 2024 Godavari Flood",
+      "status": "OK",
+      "pre_window": [
+        "2024-05-15",
+        "2024-06-25"
+      ],
+      "post_window": [
+        "2024-07-20",
+        "2024-08-05"
+      ],
+      "matched_tracks": [
+        {
+          "orbit_pass": "DESCENDING",
+          "relative_orbit": 19,
+          "n_pre": 6,
+          "n_post": 4
+        },
+        {
+          "orbit_pass": "DESCENDING",
+          "relative_orbit": 92,
+          "n_pre": 8,
+          "n_post": 2
+        }
+      ],
+      "pre_scene_ids": [
+        "S1A_IW_GRDH_1SDV_20240516T003044_20240516T003109_053889_068CBA_C032",
+        "S1A_IW_GRDH_1SDV_20240516T003109_20240516T003134_053889_068CBA_2EA8",
+        "S1A_IW_GRDH_1SDV_20240523T002238_20240523T002303_053991_069045_B76B",
+        "S1A_IW_GRDH_1SDV_20240523T002303_20240523T002329_053991_069045_5BDB",
+        "S1A_IW_GRDH_1SDV_20240528T003044_20240528T003109_054064_0692D2_A478",
+        "S1A_IW_GRDH_1SDV_20240528T003109_20240528T003134_054064_0692D2_784E",
+        "S1A_IW_GRDH_1SDV_20240604T002238_20240604T002303_054166_069652_23B5",
+        "S1A_IW_GRDH_1SDV_20240604T002303_20240604T002329_054166_069652_9DE2",
+        "S1A_IW_GRDH_1SDV_20240609T003044_20240609T003109_054239_0698E0_4528",
+        "S1A_IW_GRDH_1SDV_20240609T003109_20240609T003134_054239_0698E0_32A2",
+        "S1A_IW_GRDH_1SDV_20240616T002237_20240616T002302_054341_069C5F_F513",
+        "S1A_IW_GRDH_1SDV_20240616T002302_20240616T002328_054341_069C5F_BE98",
+        "S1A_IW_GRDH_1SDV_20240621T003043_20240621T003108_054414_069EEC_915F",
+        "S1A_IW_GRDH_1SDV_20240621T003108_20240621T003133_054414_069EEC_2567"
+      ],
+      "post_scene_ids": [
+        "S1A_IW_GRDH_1SDV_20240722T002236_20240722T002301_054866_06AE99_B561",
+        "S1A_IW_GRDH_1SDV_20240722T002301_20240722T002327_054866_06AE99_CB3B",
+        "S1A_IW_GRDH_1SDV_20240727T003041_20240727T003106_054939_06B127_6F41",
+        "S1A_IW_GRDH_1SDV_20240727T003106_20240727T003131_054939_06B127_57D4",
+        "S1A_IW_GRDH_1SDV_20240803T002236_20240803T002301_055041_06B4B0_3467",
+        "S1A_IW_GRDH_1SDV_20240803T002301_20240803T002327_055041_06B4B0_F80B"
+      ],
+      "raster": {
+        "path": "data/research/rasters/s1_events/s1_2024_jul.tif",
+        "bands": [
+          "vv_pre",
+          "vh_pre",
+          "vv_post",
+          "vh_post",
+          "dvv",
+          "dvh"
+        ],
+        "shape": [
+          1147,
+          1187,
+          6
+        ],
+        "dtype": "float32",
+        "size_bytes": 32880156,
+        "sha256": "07c369d33fef0067d93cf71a696455d2e41723ee758be2c9e3203be1a7a7e831",
+        "nan_pct": 0.0,
+        "band_statistics_inside_21_mandals": [
+          {
+            "band": "vv_pre",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -39.26,
+            "p05": -13.8194,
+            "median": -8.9037,
+            "mean": -9.131,
+            "p95": -5.2075,
+            "max": 17.3519
+          },
+          {
+            "band": "vh_pre",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -45.0146,
+            "p05": -21.3032,
+            "median": -15.732,
+            "mean": -16.2235,
+            "p95": -12.276,
+            "max": 1.8132
+          },
+          {
+            "band": "vv_post",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -32.4523,
+            "p05": -16.8158,
+            "median": -8.3916,
+            "mean": -9.3657,
+            "p95": -4.4423,
+            "max": 15.9447
+          },
+          {
+            "band": "vh_post",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -54.2605,
+            "p05": -25.1853,
+            "median": -15.1924,
+            "mean": -16.597,
+            "p95": -11.6394,
+            "max": 1.331
+          },
+          {
+            "band": "dvv",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -20.7247,
+            "p05": -5.0591,
+            "median": 0.3246,
+            "mean": -0.235,
+            "p95": 2.5192,
+            "max": 20.8443
+          },
+          {
+            "band": "dvh",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -22.0599,
+            "p05": -6.5163,
+            "median": 0.3922,
+            "mean": -0.374,
+            "p95": 2.8406,
+            "max": 21.6313
+          }
+        ]
+      }
+    },
+    "2024_sep": {
+      "event_id": "2024_sep",
+      "label": "September 2024 Godavari Flood",
+      "status": "OK",
+      "pre_window": [
+        "2024-05-15",
+        "2024-06-25"
+      ],
+      "post_window": [
+        "2024-08-30",
+        "2024-09-12"
+      ],
+      "matched_tracks": [
+        {
+          "orbit_pass": "DESCENDING",
+          "relative_orbit": 19,
+          "n_pre": 6,
+          "n_post": 2
+        },
+        {
+          "orbit_pass": "DESCENDING",
+          "relative_orbit": 92,
+          "n_pre": 8,
+          "n_post": 2
+        }
+      ],
+      "pre_scene_ids": [
+        "S1A_IW_GRDH_1SDV_20240516T003044_20240516T003109_053889_068CBA_C032",
+        "S1A_IW_GRDH_1SDV_20240516T003109_20240516T003134_053889_068CBA_2EA8",
+        "S1A_IW_GRDH_1SDV_20240523T002238_20240523T002303_053991_069045_B76B",
+        "S1A_IW_GRDH_1SDV_20240523T002303_20240523T002329_053991_069045_5BDB",
+        "S1A_IW_GRDH_1SDV_20240528T003044_20240528T003109_054064_0692D2_A478",
+        "S1A_IW_GRDH_1SDV_20240528T003109_20240528T003134_054064_0692D2_784E",
+        "S1A_IW_GRDH_1SDV_20240604T002238_20240604T002303_054166_069652_23B5",
+        "S1A_IW_GRDH_1SDV_20240604T002303_20240604T002329_054166_069652_9DE2",
+        "S1A_IW_GRDH_1SDV_20240609T003044_20240609T003109_054239_0698E0_4528",
+        "S1A_IW_GRDH_1SDV_20240609T003109_20240609T003134_054239_0698E0_32A2",
+        "S1A_IW_GRDH_1SDV_20240616T002237_20240616T002302_054341_069C5F_F513",
+        "S1A_IW_GRDH_1SDV_20240616T002302_20240616T002328_054341_069C5F_BE98",
+        "S1A_IW_GRDH_1SDV_20240621T003043_20240621T003108_054414_069EEC_915F",
+        "S1A_IW_GRDH_1SDV_20240621T003108_20240621T003133_054414_069EEC_2567"
+      ],
+      "post_scene_ids": [
+        "S1A_IW_GRDH_1SDV_20240901T003042_20240901T003107_055464_06C415_2989",
+        "S1A_IW_GRDH_1SDV_20240901T003107_20240901T003132_055464_06C415_85AB",
+        "S1A_IW_GRDH_1SDV_20240908T002236_20240908T002301_055566_06C822_3BA2",
+        "S1A_IW_GRDH_1SDV_20240908T002301_20240908T002327_055566_06C822_0DEB"
+      ],
+      "raster": {
+        "path": "data/research/rasters/s1_events/s1_2024_sep.tif",
+        "bands": [
+          "vv_pre",
+          "vh_pre",
+          "vv_post",
+          "vh_post",
+          "dvv",
+          "dvh"
+        ],
+        "shape": [
+          1147,
+          1187,
+          6
+        ],
+        "dtype": "float32",
+        "size_bytes": 32880156,
+        "sha256": "df8bc346d35be6d1009594edfa46eb3666c70f7b195dbce883ca3de5fc984f87",
+        "nan_pct": 0.0,
+        "band_statistics_inside_21_mandals": [
+          {
+            "band": "vv_pre",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -39.26,
+            "p05": -13.8194,
+            "median": -8.9037,
+            "mean": -9.131,
+            "p95": -5.2075,
+            "max": 17.3519
+          },
+          {
+            "band": "vh_pre",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -45.0146,
+            "p05": -21.3032,
+            "median": -15.732,
+            "mean": -16.2235,
+            "p95": -12.276,
+            "max": 1.8132
+          },
+          {
+            "band": "vv_post",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -37.4309,
+            "p05": -14.2355,
+            "median": -8.0096,
+            "mean": -8.5366,
+            "p95": -3.8595,
+            "max": 17.7746
+          },
+          {
+            "band": "vh_post",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -44.3747,
+            "p05": -21.8564,
+            "median": -14.7431,
+            "mean": -15.5473,
+            "p95": -11.3627,
+            "max": 3.6712
+          },
+          {
+            "band": "dvv",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -27.8913,
+            "p05": -2.6271,
+            "median": 0.7746,
+            "mean": 0.5943,
+            "p95": 3.1927,
+            "max": 21.1176
+          },
+          {
+            "band": "dvh",
+            "shape": [
+              1147,
+              1187
+            ],
+            "inside_nan_pct": 0.0,
+            "min": -26.4348,
+            "p05": -2.5886,
+            "median": 0.8777,
+            "mean": 0.6761,
+            "p95": 3.3238,
+            "max": 17.2312
+          }
+        ]
+      }
+    }
+  },
+  "caveats": [
+    "CHIRPS rainfall native resolution is ~5.5 km (0.05 deg); aligned to 0.0015 deg for spatial overlay without claiming finer intrinsic rain-gauge precision.",
+    "ISRIC SoilGrids v2.0 native resolution is 250 m.",
+    "Sentinel-1 events combine same-track DESCENDING Track 19 and Track 92 pairs after independent per-track pre/post dB differencing and 30 m speckle filtering.",
+    "Copernicus DEM GLO-30 covers 100% of the study bounding box, resolving the 1.88% Chintalapudi/Eluru gap present in the legacy local DEM extract."
+  ],
+  "derived_layers": {
+    "mandal_mask": "data/research/rasters/mandal_mask.tif",
+    "hydro_distance": "data/research/rasters/hydro_distance.tif",
+    "population_aligned": "data/research/rasters/population_aligned.tif"
+  },
+  "mandal_summary_total_worldpop": 9316770
+}

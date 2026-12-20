@@ -5,7 +5,8 @@ import os
 import json
 from datetime import datetime
 from typing import List, Dict, Any, Optional
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
+from pydantic import BaseModel, Field
 
 from backend.app.services.geographic_identification_service import GeographicIdentificationService
 from backend.app.services.flood_risk_service import FloodRiskAssessmentService
@@ -19,6 +20,7 @@ from backend.app.services.emergency_helpline_service import get_official_helplin
 from backend.app.services.continuous_alert_service import continuous_alert_service
 from backend.app.services.prediction_validation_service import prediction_service
 from backend.app.services.historical_event_service import historical_event_service
+from backend.app.services.research_intelligence_service import research_intelligence_service
 from backend.app.schemas.community import (
     HazardReportCreate,
     HazardReportRecord,
@@ -1104,4 +1106,65 @@ def get_historical_event_step(event_id: str, step_id: int):
     if not step:
         raise HTTPException(status_code=404, detail="Historical event step not found")
     return step
+
+
+# =========================================================================
+# PHASE 8: RESEARCH-ENHANCED COMPARATIVE MODELING, SAR & SHAP EXPLAINABILITY
+# =========================================================================
+class CustomScenarioInput(BaseModel):
+    elevation: float = Field(..., description="Elevation (m ASL, Copernicus GLO-30)")
+    slope: float = Field(..., ge=0.0, description="Slope (degrees)")
+    curvature: float = Field(0.0, description="Topographic curvature / TPI (m)")
+    hand: float = Field(..., ge=0.0, description="Height Above Nearest Drainage (m)")
+    upa_log: float = Field(0.5, ge=0.0, description="Log(1 + upstream drainage area km2)")
+    twi: float = Field(10.0, description="Topographic Wetness Index")
+    spi: float = Field(1.5, ge=0.0, description="Log Stream Power Index")
+    dist_river_m: float = Field(..., ge=0.0, description="Distance to HydroRIVERS channel (m)")
+    drainage_density: float = Field(0.25, ge=0.0, description="Drainage density (km/km2)")
+    crop_frac: float = Field(0.5, ge=0.0, le=1.0, description="ESA WorldCover cropland fraction")
+    built_frac: float = Field(0.05, ge=0.0, le=1.0, description="ESA WorldCover built-up fraction")
+    clay_pct: float = Field(28.5, ge=0.0, le=100.0, description="SoilGrids clay 0-5cm (%)")
+    bulk_density: float = Field(1.30, ge=0.2, le=2.2, description="SoilGrids bulk density (g/cm3)")
+    ndvi_dry: float = Field(0.50, ge=-1.0, le=1.0, description="Pre-monsoon Sentinel-2 NDVI")
+    mndwi_dry: float = Field(-0.40, ge=-1.0, le=1.0, description="Pre-monsoon Sentinel-2 MNDWI")
+    rain_monsoon_mean_mm: float = Field(910.0, ge=0.0, description="JJAS CHIRPS climatology (mm)")
+
+
+@router.get("/research/data-status")
+def get_research_data_status():
+    """Returns verified geospatial raster inventory, Sentinel-1 event tracks, and honest external feed status."""
+    return research_intelligence_service.get_data_status()
+
+
+@router.get("/research/benchmarks")
+def get_research_benchmarks():
+    """Returns Spatial Block CV vs Random CV, Temporal Holdout, Ablation, Calibration & SHAP benchmarks."""
+    return research_intelligence_service.get_benchmark_report()
+
+
+@router.get("/research/sar-events")
+def get_research_sar_events():
+    """Returns 2020-2024 same-track Sentinel-1 flood extent statistics & Sentinel-2 optical cross-validation."""
+    return research_intelligence_service.get_sar_events_summary()
+
+
+@router.get("/research/mandals-exposure")
+def get_research_mandals_exposure():
+    """Returns 21-mandal population, OSM facility, and 8,749 OSM road/bridge exposure + DSS priority ranking."""
+    return research_intelligence_service.get_all_mandals_exposure()
+
+
+@router.get("/research/explain-point")
+def explain_research_point(
+    lat: float = Query(..., ge=16.29, le=18.03, description="Latitude in Lower Godavari grid"),
+    lon: float = Query(..., ge=80.83, le=82.63, description="Longitude in Lower Godavari grid"),
+):
+    """Extracts 165m harmonized physical features, MCDM/ML/Hybrid scores, SAR event history, and local SHAP explanation."""
+    return research_intelligence_service.analyze_point(lat=lat, lon=lon)
+
+
+@router.post("/research/predict-scenario")
+def predict_research_scenario(payload: CustomScenarioInput):
+    """Runs live XGBoost + TreeExplainer SHAP inference on user-supplied terrain/hydro-climatic inputs."""
+    return research_intelligence_service.infer_custom_scenario(payload.model_dump())
 

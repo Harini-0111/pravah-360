@@ -1776,7 +1776,7 @@
 
 /* Login — atmospheric deep orbital night satellite photo */
 .auth-photo-cyclone {
-  background-image: url('/static/assets/textures/earth-night.jpg');
+  background-image: url('/static/textures/earth-night.jpg');
   filter: brightness(0.85) contrast(1.1);
 }
 

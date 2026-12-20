@@ -163,7 +163,29 @@ test_pagination.*
 test_table.*
 test_flowchart_copy.*
 
-# 14. Operating System & IDE Files
+# 14. Reviewer Handover Staging Folder, Release Archives & Final ZIP (generated locally)
+PRAVAH360_Handover/
+PRAVAH360_Final_Handover.zip
+PRAVAH360_Base_App_Data_*.zip
+PRAVAH360_Base_App_Data_*.zip.sha256
+PRAVAH360_Research_Data_*.zip
+PRAVAH360_Research_Data_*.zip.sha256
+
+# 15. Research Heavy GeoTIFFs, Binary Models & Duplicate Frozen Snapshot Subdirectories
+# Heavy harmonized rasters/models are distributed via GitHub Releases (PRAVAH360_Research_Data_v1.0.zip);
+# lightweight JSON provenance, release checksum manifest, and SNAPSHOT_MANIFEST.json remain in Git.
+data/research/rasters/**/*.tif
+data/research/experiments/susceptibility_models_stack.tif
+data/research/experiments/shap_sample_arrays.npz
+data/research/models/*.joblib
+data/research/infrastructure/osm_roads_and_bridges.geojson
+data/research/snapshots/2026-12-17_phase12_frozen/corrected_outputs/
+data/research/snapshots/2026-12-17_phase12_frozen/figures/
+data/research/snapshots/2026-12-17_phase12_frozen/pre_audit_preserved/
+data/research/snapshots/2026-12-17_phase12_frozen/scripts/
+data/research/snapshots/2026-12-17_phase12_frozen/tables/
+
+# 16. Operating System & IDE Files
 .vscode/
 .idea/
 *.swp
