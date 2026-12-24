@@ -10,6 +10,20 @@ import numpy as np
 
 from scripts.validate_flood_data import FloodDataValidator, parse_netcdf3_classic
 
+REQUIRE_FULL_DATA = os.getenv("PRAVAH360_REQUIRE_FULL_DATA") == "1"
+RAW_EO_DATA_AVAILABLE = all(os.path.exists(p) for p in (
+    "data/raw/rainfall/gpm_imerg/3B-DAY.MS.MRG.3IMERG.20220715-S000000-E235959.V07B.nc4",
+    "data/raw/rainfall/chirps/chirps-v2.0.2022.days_p25.nc",
+    "data/raw/landcover/ESA_WorldCover_10m_2021_v200_N15E081_Map.tif",
+    "data/raw/population/ind_ppp_2020_1km_Aggregated_UNadj.tif",
+    "data/processed/dem/copernicus_dem_elevation_N16E081.tif",
+))
+
+
+@unittest.skipUnless(
+    REQUIRE_FULL_DATA or RAW_EO_DATA_AVAILABLE,
+    "Requires full raw Earth Observation source files (GPM/CHIRPS/WorldCover/WorldPop/DEM; set PRAVAH360_REQUIRE_FULL_DATA=1 to enforce)",
+)
 class TestFloodDataValidation(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

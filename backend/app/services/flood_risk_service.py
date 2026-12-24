@@ -205,6 +205,16 @@ class FloodRiskAssessmentService:
     """
     _instance = None
 
+    _LAZY_ATTRS = frozenset({
+        "mandals_geojson", "mandals_by_name", "mandal_tree",
+        "all_river_geoms", "river_geoms", "major_river_geoms", "river_tree", "major_river_tree",
+        "dem_mosaic", "slope_mosaic", "dem_extent", "dem_rows", "dem_cols", "dem_dlat", "dem_dlon",
+        "wc_data", "wc_extent", "wc_rows", "wc_cols", "wc_dlat", "wc_dlon",
+        "wp_data", "wp_extent", "wp_rows", "wp_cols", "wp_dlat", "wp_dlon",
+        "healthcare_facilities", "education_facilities", "emergency_shelters",
+        "mandal_profiles",
+    })
+
     def __new__(cls):
         if cls._instance is None:
             cls._instance = super(FloodRiskAssessmentService, cls).__new__(cls)
@@ -216,9 +226,17 @@ class FloodRiskAssessmentService:
             return
         self.ahp_matrix = AHP_PAIRWISE_MATRIX
         self.ahp_consistency_ratio = AHP_CONSISTENCY_RATIO
-        self._reset_empty_state()
-        self._load_datasets()
-        self._initialized = self.data_ready
+        self._loading = False
+        self.data_ready = False
+        self.missing_files: List[str] = []
+        self._load_attempted = False
+        self._initialized = True
+
+    def __getattr__(self, name: str) -> Any:
+        if name in self._LAZY_ATTRS:
+            self._ensure_loaded()
+            return object.__getattribute__(self, name)
+        raise AttributeError(f"'{type(self).__name__}' object has no attribute '{name}'")
 
     def _reset_empty_state(self):
         self.mandals_geojson = {"type": "FeatureCollection", "features": []}
@@ -248,10 +266,21 @@ class FloodRiskAssessmentService:
             if not p.exists()
         ]
 
-    def _require_ready(self):
-        if not self.data_ready:
+    def _ensure_loaded(self):
+        if self._loading:
+            return
+        if self._load_attempted and (self.data_ready or self.get_missing_base_files()):
+            return
+        self._loading = True
+        try:
+            self._reset_empty_state()
             self._load_datasets()
-            self._initialized = self.data_ready
+            self._load_attempted = True
+        finally:
+            self._loading = False
+
+    def _require_ready(self):
+        self._ensure_loaded()
         if not self.data_ready:
             raise BaseAppDataMissingError(
                 "Mandatory base application datasets (boundaries, HydroRIVERS, or DEM tiles) are missing. "

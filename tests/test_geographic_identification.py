@@ -3,6 +3,7 @@ Comprehensive Test Suite for Geographic Area Identification & Human-Readable Flo
 Phase 2 Verification Suite
 """
 
+import os
 import unittest
 from typing import List
 from fastapi import HTTPException
@@ -18,7 +19,17 @@ from backend.app.schemas.geographic import (
 from backend.app.schemas.flood_risk import FloodMarker, FloodAlert, FloodImpactSummary
 from backend.app.api import endpoints
 
+REQUIRE_FULL_DATA = os.getenv("PRAVAH360_REQUIRE_FULL_DATA") == "1"
+BASE_DATA_AVAILABLE = all(os.path.exists(p) for p in (
+    "data/processed/boundaries/lower_godavari_mandals.geojson",
+    "data/processed/boundaries/andhra_pradesh_districts.geojson",
+))
 
+
+@unittest.skipUnless(
+    REQUIRE_FULL_DATA or BASE_DATA_AVAILABLE,
+    "Requires PRAVAH360_Base_App_Data_v1.0.zip boundary GeoJSONs (set PRAVAH360_REQUIRE_FULL_DATA=1 to enforce)",
+)
 class TestGeographicIdentificationService(unittest.TestCase):
     """Unit tests for GeographicIdentificationService spatial queries and boundaries."""
 
@@ -148,6 +159,10 @@ class TestGeographicIdentificationService(unittest.TestCase):
         self.assertEqual(res1, res2)
 
 
+@unittest.skipUnless(
+    REQUIRE_FULL_DATA or BASE_DATA_AVAILABLE,
+    "Requires PRAVAH360_Base_App_Data_v1.0.zip boundary GeoJSONs (set PRAVAH360_REQUIRE_FULL_DATA=1 to enforce)",
+)
 class TestAPIEndpoints(unittest.TestCase):
     """Unit tests for API endpoints in backend.app.api.endpoints."""
 

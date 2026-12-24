@@ -23,6 +23,16 @@ from backend.app.main import app  # noqa: E402
 from mcdm_methods import EXTENDED_8_CRITERIA, EXTENDED_8_MATRIX, compute_ahp_weights, compute_all_mcdm  # noqa: E402
 import numpy as np  # noqa: E402
 
+REQUIRE_FULL_DATA = os.getenv("PRAVAH360_REQUIRE_FULL_DATA") == "1"
+RESEARCH_DATA_AVAILABLE = all(
+    os.path.exists(os.path.join(BASE_DIR, p))
+    for p in (
+        "data/research/rasters/terrain_hydro.tif",
+        "data/research/models/xgboost_physical.joblib",
+        "data/research/models/shap_sample_arrays.npz",
+    )
+)
+
 
 class TestResearchEnhancement(unittest.TestCase):
     @classmethod
@@ -62,6 +72,10 @@ class TestResearchEnhancement(unittest.TestCase):
         self.assertGreater(rs["total_features_inside_21_mandals"], 5000)
         self.assertGreater(rs["total_bridge_segments"], 1000)
 
+    @unittest.skipUnless(
+        REQUIRE_FULL_DATA or RESEARCH_DATA_AVAILABLE,
+        "Requires PRAVAH360_Research_Data_v1.0.zip (rasters/models; set PRAVAH360_REQUIRE_FULL_DATA=1 to enforce)",
+    )
     def test_03_compatibility_endpoints(self):
         r1 = self.client.get("/health")
         self.assertEqual(r1.status_code, 200)
@@ -97,6 +111,10 @@ class TestResearchEnhancement(unittest.TestCase):
         self.assertEqual(me["mandals_count"], 21)
         self.assertGreater(sum(m["roads_km_total"] for m in me["mandals"]), 3000.0)
 
+    @unittest.skipUnless(
+        REQUIRE_FULL_DATA or RESEARCH_DATA_AVAILABLE,
+        "Requires PRAVAH360_Research_Data_v1.0.zip (rasters/models; set PRAVAH360_REQUIRE_FULL_DATA=1 to enforce)",
+    )
     def test_05_custom_scenario_inference_and_shap(self):
         payload = {
             "elevation": 4.0,

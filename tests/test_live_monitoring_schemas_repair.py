@@ -5,8 +5,10 @@ Verifies all 10 items required by the directive.
 import unittest
 import os
 import json
+import socket
 import urllib.error
 from datetime import datetime
+from unittest.mock import patch
 
 from backend.app.schemas.monitoring import (
     OfficialDisasterAlert,
@@ -157,18 +159,25 @@ class TestLiveMonitoringSchemaRepairs(unittest.TestCase):
     # 6. Test unavailable external feeds handling
     def test_06_unavailable_external_feed_simulation(self):
         ingest_srv = LiveAlertIngestionService()
-        import backend.app.services.live_alert_ingestion_service as m
-        orig_url = m.SACHET_GEOJSON_URL
-        try:
-            m.SACHET_GEOJSON_URL = "https://unreachable-nonexistent-domain-test.gov.in"
+        dns_err = urllib.error.URLError(socket.gaierror(-2, "Name or service not known"))
+        with patch("urllib.request.urlopen", side_effect=dns_err):
             alerts, health = ingest_srv.fetch_live_alerts()
-            self.assertEqual(health.status, "FETCH_ERROR")
-            self.assertIsNotNone(health.error_message)
-            self.assertIsNone(health.last_status_code)
-            # Confirms graceful cached alerts fallback
-            self.assertIsInstance(alerts, list)
-        finally:
-            m.SACHET_GEOJSON_URL = orig_url
+        self.assertEqual(health.status, "FETCH_ERROR")
+        self.assertIsNotNone(health.error_message)
+        self.assertIn("Name or service not known", health.error_message)
+        self.assertIsNone(health.last_status_code)
+        # Confirms graceful cached alerts fallback without fabricating live status
+        self.assertIsInstance(alerts, list)
+
+        http_err = urllib.error.HTTPError(
+            "https://sachet.ndma.gov.in/", 503, "Service Unavailable", hdrs=None, fp=None
+        )
+        with patch("urllib.request.urlopen", side_effect=http_err):
+            alerts_http, health_http = ingest_srv.fetch_live_alerts()
+        self.assertEqual(health_http.status, "FETCH_ERROR")
+        self.assertEqual(health_http.last_status_code, 503)
+        self.assertIn("503", health_http.error_message)
+        self.assertIsInstance(alerts_http, list)
 
     # 7. Test data normalization migration idempotency
     def test_07_normalization_migration_idempotency(self):

@@ -9,7 +9,7 @@ from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from backend.app.services.geographic_identification_service import GeographicIdentificationService
-from backend.app.services.flood_risk_service import FloodRiskAssessmentService
+from backend.app.services.flood_risk_service import FloodRiskAssessmentService, BaseAppDataMissingError
 from backend.app.services.weather_service import WeatherService
 from backend.app.services.emergency_operations_service import EmergencyOperationsService
 from backend.app.services.live_monitoring_service import LiveMonitoringService
@@ -288,6 +288,11 @@ def identify_point_get(lat: float, lon: float):
     res = geo_service.identify_point(lat, lon)
     if not res.get("is_valid_coordinate"):
         raise HTTPException(status_code=400, detail=res.get("error", "Invalid coordinates"))
+    if res.get("error") == "BASE_DATA_MISSING":
+        raise BaseAppDataMissingError(
+            "Administrative boundary datasets are not installed.",
+            missing_files=FloodRiskAssessmentService.get_missing_base_files(),
+        )
     return res
 
 @router.post("/geographic/identify-point", response_model=GeographicIdentification)
@@ -299,6 +304,11 @@ def identify_point_endpoint(coord: CoordinateInput):
     res = geo_service.identify_point(coord.latitude, coord.longitude)
     if not res.get("is_valid_coordinate"):
         raise HTTPException(status_code=400, detail=res.get("error", "Invalid coordinates"))
+    if res.get("error") == "BASE_DATA_MISSING":
+        raise BaseAppDataMissingError(
+            "Administrative boundary datasets are not installed.",
+            missing_files=FloodRiskAssessmentService.get_missing_base_files(),
+        )
     return res
 
 @router.post("/geographic/identify-batch", response_model=List[GeographicIdentification])
@@ -308,6 +318,11 @@ def identify_batch_endpoint(batch: BatchCoordinateInput):
     """
     raw_points = [{"latitude": p.latitude, "longitude": p.longitude} for p in batch.points]
     enriched = geo_service.identify_points(raw_points)
+    if any(p.get("geographic_identification", {}).get("error") == "BASE_DATA_MISSING" for p in enriched):
+        raise BaseAppDataMissingError(
+            "Administrative boundary datasets are not installed.",
+            missing_files=FloodRiskAssessmentService.get_missing_base_files(),
+        )
     return [p["geographic_identification"] for p in enriched]
 
 @router.get("/flood-risk/markers", response_model=List[FloodMarker])
@@ -865,7 +880,10 @@ def get_ap_districts_geojson():
     if os.path.exists(dist_path):
         with open(dist_path, "r", encoding="utf-8") as f:
             return json.load(f)
-    raise HTTPException(status_code=404, detail="Andhra Pradesh districts GeoJSON not found")
+    raise BaseAppDataMissingError(
+        "Andhra Pradesh districts GeoJSON is not installed.",
+        missing_files=["data/processed/boundaries/andhra_pradesh_districts.geojson"],
+    )
 
 @router.get("/monitoring/river-stages", response_model=List[RiverGaugeObservation])
 def get_river_stages():
