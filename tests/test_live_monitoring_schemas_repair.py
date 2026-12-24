@@ -179,6 +179,36 @@ class TestLiveMonitoringSchemaRepairs(unittest.TestCase):
         self.assertIn("503", health_http.error_message)
         self.assertIsInstance(alerts_http, list)
 
+    def test_06b_empty_cache_uses_short_timeout_and_failure_backoff(self):
+        import backend.app.services.live_alert_ingestion_service as m
+
+        ingest_srv = LiveAlertIngestionService()
+        orig_ts = LiveAlertIngestionService._last_failure_monotonic
+        orig_status = LiveAlertIngestionService._last_failure_status
+        try:
+            LiveAlertIngestionService._clear_failure_backoff()
+            http_401 = urllib.error.HTTPError(
+                m.SACHET_GEOJSON_URL, 401, "Unauthorized", hdrs=None, fp=None
+            )
+            with patch.object(ingest_srv, "get_cached_alerts", return_value=[]):
+                with patch("urllib.request.urlopen", side_effect=http_401) as mock_open:
+                    alerts1, health1 = ingest_srv.get_cached_or_live_alerts()
+                    self.assertEqual(alerts1, [])
+                    self.assertEqual(health1.status, "UNAVAILABLE")
+                    self.assertEqual(health1.last_status_code, 401)
+                    self.assertEqual(mock_open.call_count, 1)
+                    self.assertEqual(mock_open.call_args.kwargs.get("timeout"), 3)
+
+                    # Immediate retry must reuse backoff without hitting upstream again
+                    alerts2, health2 = ingest_srv.get_cached_or_live_alerts()
+                    self.assertEqual(alerts2, [])
+                    self.assertEqual(health2.status, "UNAVAILABLE")
+                    self.assertEqual(health2.last_status_code, 401)
+                    self.assertEqual(mock_open.call_count, 1)
+        finally:
+            LiveAlertIngestionService._last_failure_monotonic = orig_ts
+            LiveAlertIngestionService._last_failure_status = orig_status
+
     # 7. Test data normalization migration idempotency
     def test_07_normalization_migration_idempotency(self):
         res1 = MonitoringDataNormalizationService.run_all_migrations()

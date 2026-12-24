@@ -7,6 +7,7 @@ and IMD (India Meteorological Department).
 import os
 import ssl
 import json
+import time
 import uuid
 import logging
 import urllib.request
@@ -152,12 +153,26 @@ def evaluate_alert_freshness(
     return "LIVE"
 
 class LiveAlertIngestionService:
+    FAILURE_BACKOFF_SECONDS = 60.0
+    _last_failure_monotonic: Optional[float] = None
+    _last_failure_status: Optional[SourceHealthStatus] = None
+
     def __init__(self):
         os.makedirs(DATA_DIR, exist_ok=True)
         self.ssl_ctx = ssl.create_default_context()
         self.ssl_ctx.check_hostname = False
         self.ssl_ctx.verify_mode = ssl.CERT_NONE
         self._ensure_storage()
+
+    @classmethod
+    def _clear_failure_backoff(cls):
+        cls._last_failure_monotonic = None
+        cls._last_failure_status = None
+
+    @classmethod
+    def _record_failure_backoff(cls, status: SourceHealthStatus):
+        cls._last_failure_monotonic = time.monotonic()
+        cls._last_failure_status = status.model_copy(deep=True)
 
     def _ensure_storage(self):
         if not os.path.exists(ALERTS_FILE):
@@ -169,7 +184,7 @@ class LiveAlertIngestionService:
                     "raw_feed_metadata": {}
                 }, f, indent=2)
 
-    def fetch_live_alerts(self) -> Tuple[List[OfficialDisasterAlert], SourceHealthStatus]:
+    def fetch_live_alerts(self, timeout: int = 12) -> Tuple[List[OfficialDisasterAlert], SourceHealthStatus]:
         """
         Polls authoritative feeds (NDMA SACHET and APSDMA) and normalizes active warnings.
         Deduplicates, identifies affected districts and Lower Godavari mandals, and updates state.
@@ -189,7 +204,7 @@ class LiveAlertIngestionService:
                 SACHET_GEOJSON_URL,
                 headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) FloodIntelligence/2.0"}
             )
-            with urllib.request.urlopen(req, context=self.ssl_ctx, timeout=12) as response:
+            with urllib.request.urlopen(req, context=self.ssl_ctx, timeout=timeout) as response:
                 status_code = response.status
                 status.last_status_code = status_code
                 raw_bytes = response.read()
@@ -295,6 +310,7 @@ class LiveAlertIngestionService:
             status.records_count = len(alerts_list)
             status.stale = False
             status.error_message = None
+            self._clear_failure_backoff()
 
             logger.info(f"Ingested {len(alerts_list)} live disaster alerts covering {len(features)} mandals from NDMA SACHET.")
             return alerts_list, status
@@ -304,6 +320,7 @@ class LiveAlertIngestionService:
             status.status = "FETCH_ERROR"
             status.last_status_code = e.code
             status.error_message = f"HTTP {e.code}: {e.reason}"
+            self._record_failure_backoff(status)
             cached_alerts = self.get_cached_alerts()
             if cached_alerts:
                 status.records_count = len(cached_alerts)
@@ -314,6 +331,7 @@ class LiveAlertIngestionService:
             status.status = "FETCH_ERROR"
             status.last_status_code = None
             status.error_message = str(e)
+            self._record_failure_backoff(status)
             # Load cached alerts if available
             cached_alerts = self.get_cached_alerts()
             if cached_alerts:
@@ -396,8 +414,19 @@ class LiveAlertIngestionService:
                 )
             return cached, health
 
-        # No cache exists - attempt live fetch
-        alerts, status = self.fetch_live_alerts()
+        # No cache exists - reuse recent failure backoff to prevent stalling every poll
+        if (
+            self._last_failure_monotonic is not None
+            and self._last_failure_status is not None
+            and (time.monotonic() - self._last_failure_monotonic) < self.FAILURE_BACKOFF_SECONDS
+        ):
+            backoff_status = self._last_failure_status.model_copy(deep=True)
+            backoff_status.status = "UNAVAILABLE"
+            backoff_status.stale = False
+            return [], backoff_status
+
+        # Attempt bounded live fetch so polling endpoints respond promptly when upstream is slow/down
+        alerts, status = self.fetch_live_alerts(timeout=3)
         if not alerts:
             # When upstream feed fails and no cached data exists -> status is UNAVAILABLE
             status.status = "UNAVAILABLE"
