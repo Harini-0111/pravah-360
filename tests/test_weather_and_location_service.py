@@ -5,6 +5,7 @@ safe handling of unconfigured API keys, in-memory TTL caching,
 and satellite water extraction endpoints.
 """
 
+import os
 import unittest
 from backend.app.services.weather_service import WeatherService, PREDEFINED_HUBS
 from backend.app.services.geographic_identification_service import GeographicIdentificationService
@@ -18,12 +19,22 @@ from backend.app.api.endpoints import (
     get_satellite_water_candidates_geojson
 )
 
+REQUIRE_FULL_DATA = os.getenv("PRAVAH360_REQUIRE_FULL_DATA") == "1"
+BASE_DATA_AVAILABLE = all(os.path.exists(p) for p in (
+    "data/processed/boundaries/lower_godavari_mandals.geojson",
+    "data/processed/boundaries/andhra_pradesh_districts.geojson",
+))
+
 class TestWeatherAndLocationService(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.geo_service = GeographicIdentificationService()
         cls.weather_service = WeatherService(geo_service=cls.geo_service)
 
+    @unittest.skipUnless(
+        REQUIRE_FULL_DATA or BASE_DATA_AVAILABLE,
+        "Requires PRAVAH360_Base_App_Data_v1.0.zip boundary GeoJSONs to evaluate real study-area boundary (covered offline with synthetic fixture in test_ci_geospatial_fixtures.py; set PRAVAH360_REQUIRE_FULL_DATA=1 to enforce)",
+    )
     def test_unconfigured_api_key_graceful_handling(self):
         """When GOOGLE_WEATHER_API_KEY is not set or empty, service returns safe unconfigured payload."""
         svc = WeatherService(geo_service=self.geo_service)
@@ -54,6 +65,10 @@ class TestWeatherAndLocationService(unittest.TestCase):
         expired = svc._get_from_cache(cache_key, ttl=0.0)
         self.assertIsNone(expired)
 
+    @unittest.skipUnless(
+        REQUIRE_FULL_DATA or BASE_DATA_AVAILABLE,
+        "Requires PRAVAH360_Base_App_Data_v1.0.zip boundary GeoJSONs (set PRAVAH360_REQUIRE_FULL_DATA=1 to enforce)",
+    )
     def test_location_search_mandal_exact_and_normalized(self):
         """Search should find mandals whether spelled as Kottapeta or Kothapeta."""
         # Exact GADM spelling
@@ -76,6 +91,10 @@ class TestWeatherAndLocationService(unittest.TestCase):
         self.assertEqual(res_amala[0]["mandal"], "Amalapuram")
         self.assertTrue(res_amala[0]["within_study_area"])
 
+    @unittest.skipUnless(
+        REQUIRE_FULL_DATA or BASE_DATA_AVAILABLE,
+        "Requires PRAVAH360_Base_App_Data_v1.0.zip boundary GeoJSONs (set PRAVAH360_REQUIRE_FULL_DATA=1 to enforce)",
+    )
     def test_location_search_coordinate_input(self):
         """Search should recognize raw coordinate strings and correctly flag study basin membership."""
         # Inside Lower Godavari basin
@@ -163,6 +182,10 @@ class TestWeatherAndLocationService(unittest.TestCase):
         self.assertEqual(res_err["alerts_status"], "API_ERROR")
         self.assertIn("failed", res_err["alerts_source_info"])
 
+    @unittest.skipUnless(
+        REQUIRE_FULL_DATA or BASE_DATA_AVAILABLE,
+        "Requires PRAVAH360_Base_App_Data_v1.0.zip boundary GeoJSONs to evaluate real study-area boundary (covered offline with synthetic fixture in test_ci_geospatial_fixtures.py; set PRAVAH360_REQUIRE_FULL_DATA=1 to enforce)",
+    )
     def test_product_terminology_scientific_boundaries(self):
         """Verify strict adherence to scientific terminology without misleading claims."""
         svc = WeatherService(geo_service=self.geo_service)

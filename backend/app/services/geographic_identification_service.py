@@ -51,6 +51,11 @@ def normalize_name(raw_name: Optional[str]) -> Optional[str]:
     return NAME_NORMALIZATIONS.get(raw_name, raw_name)
 
 class GeographicIdentificationService:
+    _LAZY_ATTRS = frozenset({
+        "mandals", "mandal_geoms", "mandal_tree",
+        "districts", "district_geoms", "district_tree",
+    })
+
     def __init__(self, base_dir: Optional[str] = None):
         if not base_dir:
             # Default to C:\major project
@@ -61,15 +66,34 @@ class GeographicIdentificationService:
         self.mandal_geojson_path = os.path.join(self.base_dir, "data", "processed", "boundaries", "lower_godavari_mandals.geojson")
         self.district_geojson_path = os.path.join(self.base_dir, "data", "processed", "boundaries", "andhra_pradesh_districts.geojson")
 
-        self.mandals: List[Dict[str, Any]] = []
-        self.mandal_geoms: List[Any] = []
-        self.mandal_tree: Optional[STRtree] = None
+        self._boundary_load_attempted = False
+        self._loading_boundaries = False
 
-        self.districts: List[Dict[str, Any]] = []
-        self.district_geoms: List[Any] = []
-        self.district_tree: Optional[STRtree] = None
+    def __getattr__(self, name: str) -> Any:
+        if name in self._LAZY_ATTRS:
+            self._ensure_loaded()
+            return object.__getattribute__(self, name)
+        raise AttributeError(f"'{type(self).__name__}' object has no attribute '{name}'")
 
-        self._load_boundary_data()
+    def _ensure_loaded(self):
+        if self._loading_boundaries:
+            return
+        if self._boundary_load_attempted:
+            mandal_loaded = bool(self.__dict__.get("mandal_tree"))
+            if mandal_loaded or not os.path.exists(self.mandal_geojson_path):
+                return
+        self._loading_boundaries = True
+        try:
+            self.mandals: List[Dict[str, Any]] = []
+            self.mandal_geoms: List[Any] = []
+            self.mandal_tree: Optional[STRtree] = None
+            self.districts: List[Dict[str, Any]] = []
+            self.district_geoms: List[Any] = []
+            self.district_tree: Optional[STRtree] = None
+            self._load_boundary_data()
+            self._boundary_load_attempted = True
+        finally:
+            self._loading_boundaries = False
 
     def _load_boundary_data(self):
         """Loads and indexes GADM mandals and districts with Shapely STRtrees."""
@@ -146,11 +170,35 @@ class GeographicIdentificationService:
                 "precision_level": "None"
             }
 
+        prev_ready = bool(self.__dict__.get("mandal_tree"))
+        self._ensure_loaded()
+        if not prev_ready and self.__dict__.get("mandal_tree"):
+            self._cached_identify.cache_clear()
+
         # Check in memory cache for exact round coordinates
         return self._cached_identify(round(f_lat, 6), round(f_lon, 6))
 
     @lru_cache(maxsize=10000)
     def _cached_identify(self, lat: float, lon: float) -> Dict[str, Any]:
+        if not self.mandal_tree and not self.district_tree:
+            return {
+                "latitude": lat,
+                "longitude": lon,
+                "is_valid_coordinate": True,
+                "boundary_data_available": False,
+                "error": "BASE_DATA_MISSING",
+                "country": None,
+                "state": None,
+                "district": None,
+                "district_code": None,
+                "mandal": None,
+                "subdistrict_code": None,
+                "village": None,
+                "village_status": "Administrative boundary files not installed",
+                "formatted_location": "Boundary Data Missing (Install PRAVAH360_Base_App_Data_v1.0.zip)",
+                "within_study_area": False,
+                "precision_level": "Unavailable"
+            }
         point = Point(lon, lat)
 
         country = "India"

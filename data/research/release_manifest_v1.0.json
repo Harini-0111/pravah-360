@@ -1,0 +1,160 @@
+{
+  "archive_name": "PRAVAH360_Research_Data_v1.0.zip",
+  "release_tag": "research-data-v1.0",
+  "archive_size_bytes": 237773185,
+  "archive_size_mb": 226.76,
+  "archive_sha256": "eb9f0176e2d5b6bb0757913ea8105ec6bde0b2cc65b8a1df32e0c392c215a32d",
+  "file_count": 25,
+  "files": [
+    {
+      "kind": "json",
+      "path": "data/research/dataset_manifest.json",
+      "size_bytes": 38773,
+      "sha256": "82ad89654d92a5029c7c9cf44ae61024156cccb360af37559a12a83b59c19508"
+    },
+    {
+      "kind": "json",
+      "path": "data/research/rasters/mandal_lookup.json",
+      "size_bytes": 4939,
+      "sha256": "d87a7fb9325d433623e9bc32fa7323a8ca93234b6346d621d4b28f0869b2d04d"
+    },
+    {
+      "kind": "json",
+      "path": "data/research/experiments/research_experiments_report.json",
+      "size_bytes": 130553,
+      "sha256": "4e054358fd1d5a17fa2ba0fbc954d7c285b063b7956a201adf64c789cdde79bf"
+    },
+    {
+      "kind": "json",
+      "path": "data/research/experiments/phase12_audit_diagnostics.json",
+      "size_bytes": 6136,
+      "sha256": "85864c33fcc3a8092ca07126523c13ee54a62ed609411b17ee6c97b9c43b19f5"
+    },
+    {
+      "kind": "json",
+      "path": "data/research/experiments/reference_verification_crossref.json",
+      "size_bytes": 12579,
+      "sha256": "57ffe96f554366dcb2738cefabebb5e1b38112297796d2a1384680ea5e6e45c7"
+    },
+    {
+      "kind": "npz",
+      "path": "data/research/experiments/shap_sample_arrays.npz",
+      "size_bytes": 537762,
+      "sha256": "c798adcab214eaf7f0afd79f15d63e53d00394c360135bb812b3ac772eebfccb"
+    },
+    {
+      "kind": "tif",
+      "path": "data/research/experiments/susceptibility_models_stack.tif",
+      "size_bytes": 32880092,
+      "sha256": "31096a6494e9cf4e6e9e899fad0a0dfa1577235a6c58e8709c744bb5b7439257"
+    },
+    {
+      "kind": "tif",
+      "path": "data/research/rasters/terrain_hydro.tif",
+      "size_bytes": 43772020,
+      "sha256": "11f721a62a50c1030c2f85bce291dec738a8ce41461456be35d494bccf92dafa"
+    },
+    {
+      "kind": "tif",
+      "path": "data/research/rasters/landcover_soil_water.tif",
+      "size_bytes": 54664076,
+      "sha256": "a76f188ac1175154b0de4d12784740b1cedf3c987893f5fea1781f5f2a2f071c"
+    },
+    {
+      "kind": "tif",
+      "path": "data/research/rasters/rainfall_chirps.tif",
+      "size_bytes": 38326208,
+      "sha256": "08540119cad4e219e2a4d70b7036dde90c5c8f046ba501cc54cd8e09e801354c"
+    },
+    {
+      "kind": "tif",
+      "path": "data/research/rasters/sentinel2_optical.tif",
+      "size_bytes": 27434216,
+      "sha256": "50afa566f59f6adfd4b660dfca0a6f75f1656e9b88de5a645ef4549e23d8d3ad"
+    },
+    {
+      "kind": "tif",
+      "path": "data/research/rasters/hydro_distance.tif",
+      "size_bytes": 16338156,
+      "sha256": "d572b65ce0642c23981a513786b71307ca3fd912e666ea5911b63aa9d5f43bee"
+    },
+    {
+      "kind": "tif",
+      "path": "data/research/rasters/population_aligned.tif",
+      "size_bytes": 5446228,
+      "sha256": "fca9ad06a31fba5830f7d0dff4a49dd05d2888dad584d8f59e8f78f58d129bc3"
+    },
+    {
+      "kind": "tif",
+      "path": "data/research/rasters/mandal_mask.tif",
+      "size_bytes": 2723250,
+      "sha256": "6204b6a1b7b31001dbb5ddbee4856ab810db5bdf78173e361f40de520a475763"
+    },
+    {
+      "kind": "tif",
+      "path": "data/research/rasters/s1_events/s1_2020_aug.tif",
+      "size_bytes": 32880156,
+      "sha256": "9f6f5c435c38a539fd220f57fc67b46d1aecd3ab48c45514dcdf7666c98d87d9"
+    },
+    {
+      "kind": "tif",
+      "path": "data/research/rasters/s1_events/s1_2022_jul.tif",
+      "size_bytes": 32880156,
+      "sha256": "2b39fadc7314d117192babd0df99820f1153a28aa81301c58d4ab59938ad1f81"
+    },
+    {
+      "kind": "tif",
+      "path": "data/research/rasters/s1_events/s1_2023_jul.tif",
+      "size_bytes": 32880156,
+      "sha256": "10ae642a580c9f733e6906e09967c0f76e2b41dc800d3e5701cb635a0e8b03a4"
+    },
+    {
+      "kind": "tif",
+      "path": "data/research/rasters/s1_events/s1_2024_jul.tif",
+      "size_bytes": 32880156,
+      "sha256": "07c369d33fef0067d93cf71a696455d2e41723ee758be2c9e3203be1a7a7e831"
+    },
+    {
+      "kind": "tif",
+      "path": "data/research/rasters/s1_events/s1_2024_sep.tif",
+      "size_bytes": 32880156,
+      "sha256": "df8bc346d35be6d1009594edfa46eb3666c70f7b195dbce883ca3de5fc984f87"
+    },
+    {
+      "kind": "joblib",
+      "path": "data/research/models/xgboost_physical.joblib",
+      "size_bytes": 590617,
+      "sha256": "c5ed8feceabad8f1f97b98f8cfbede84d035bcd623fbbc95157f0fb918dd4d80"
+    },
+    {
+      "kind": "joblib",
+      "path": "data/research/models/hybrid_mcdm_xgb.joblib",
+      "size_bytes": 597902,
+      "sha256": "b2571e29ea0681f62ce79ffec90bdb227f317dbb42a447d3f61962715102ea62"
+    },
+    {
+      "kind": "joblib",
+      "path": "data/research/models/lightgbm_physical.joblib",
+      "size_bytes": 876557,
+      "sha256": "55b7a925f59cc133746aa89c1b6b8142cc317fcd8310c72406098f5e2559be8c"
+    },
+    {
+      "kind": "joblib",
+      "path": "data/research/models/random_forest_physical.joblib",
+      "size_bytes": 6703481,
+      "sha256": "009de45dc530ef4aa68c2a2ac163dfa346688bffe32ef2e0ffd0f6277ab5b3b6"
+    },
+    {
+      "kind": "json",
+      "path": "data/research/infrastructure/osm_roads_summary.json",
+      "size_bytes": 4015,
+      "sha256": "208bb4e48b0ea0a2ca39eb1ab4517c250844d08b592d3f2326c9a26e639714ec"
+    },
+    {
+      "kind": "geojson",
+      "path": "data/research/infrastructure/osm_roads_and_bridges.geojson",
+      "size_bytes": 6095297,
+      "sha256": "8abf0265639f605380978c99637c4cd8e9540735b7f306f43005e142149ba7a7"
+    }
+  ]
+}

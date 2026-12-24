@@ -1,0 +1,212 @@
+[
+  {
+    "id": 0,
+    "name": "Addatigala",
+    "district": "EastGodavari",
+    "pixel_count": 83176,
+    "centroid_lon": 82.00627,
+    "centroid_lat": 17.58545,
+    "approx_area_km2": 2264.47,
+    "worldpop_2020": 115699
+  },
+  {
+    "id": 1,
+    "name": "Amalapuram",
+    "district": "EastGodavari",
+    "pixel_count": 15821,
+    "centroid_lon": 82.01558,
+    "centroid_lat": 16.55573,
+    "approx_area_km2": 430.73,
+    "worldpop_2020": 378475
+  },
+  {
+    "id": 2,
+    "name": "Kakinada",
+    "district": "EastGodavari",
+    "pixel_count": 34555,
+    "centroid_lon": 82.19459,
+    "centroid_lat": 16.88927,
+    "approx_area_km2": 940.76,
+    "worldpop_2020": 1025548
+  },
+  {
+    "id": 3,
+    "name": "Kottapeta",
+    "district": "EastGodavari",
+    "pixel_count": 14541,
+    "centroid_lon": 81.82883,
+    "centroid_lat": 16.74266,
+    "approx_area_km2": 395.88,
+    "worldpop_2020": 243770
+  },
+  {
+    "id": 4,
+    "name": "Mummidivaram",
+    "district": "EastGodavari",
+    "pixel_count": 17811,
+    "centroid_lon": 82.18836,
+    "centroid_lat": 16.6217,
+    "approx_area_km2": 484.9,
+    "worldpop_2020": 284461
+  },
+  {
+    "id": 5,
+    "name": "Peddapuram",
+    "district": "EastGodavari",
+    "pixel_count": 29034,
+    "centroid_lon": 82.04538,
+    "centroid_lat": 17.12781,
+    "approx_area_km2": 790.45,
+    "worldpop_2020": 448543
+  },
+  {
+    "id": 6,
+    "name": "Pithapuram",
+    "district": "EastGodavari",
+    "pixel_count": 12496,
+    "centroid_lon": 82.28718,
+    "centroid_lat": 17.14165,
+    "approx_area_km2": 340.2,
+    "worldpop_2020": 298112
+  },
+  {
+    "id": 7,
+    "name": "Prathipadu",
+    "district": "EastGodavari",
+    "pixel_count": 29712,
+    "centroid_lon": 82.26783,
+    "centroid_lat": 17.33968,
+    "approx_area_km2": 808.91,
+    "worldpop_2020": 259782
+  },
+  {
+    "id": 8,
+    "name": "Rajahmundry",
+    "district": "EastGodavari",
+    "pixel_count": 35804,
+    "centroid_lon": 81.82349,
+    "centroid_lat": 17.10115,
+    "approx_area_km2": 974.76,
+    "worldpop_2020": 936720
+  },
+  {
+    "id": 9,
+    "name": "Ramachandrapuram",
+    "district": "EastGodavari",
+    "pixel_count": 28102,
+    "centroid_lon": 81.97465,
+    "centroid_lat": 16.81872,
+    "approx_area_km2": 765.08,
+    "worldpop_2020": 703218
+  },
+  {
+    "id": 10,
+    "name": "RampaChodavaram",
+    "district": "EastGodavari",
+    "pixel_count": 69125,
+    "centroid_lon": 81.70679,
+    "centroid_lat": 17.51857,
+    "approx_area_km2": 1881.93,
+    "worldpop_2020": 91595
+  },
+  {
+    "id": 11,
+    "name": "Razole",
+    "district": "EastGodavari",
+    "pixel_count": 16428,
+    "centroid_lon": 81.842,
+    "centroid_lat": 16.44038,
+    "approx_area_km2": 447.25,
+    "worldpop_2020": 314061
+  },
+  {
+    "id": 12,
+    "name": "Tuni",
+    "district": "EastGodavari",
+    "pixel_count": 19303,
+    "centroid_lon": 82.47046,
+    "centroid_lat": 17.33904,
+    "approx_area_km2": 525.52,
+    "worldpop_2020": 248967
+  },
+  {
+    "id": 13,
+    "name": "Bhimavaram",
+    "district": "WestGodavari",
+    "pixel_count": 28834,
+    "centroid_lon": 81.47426,
+    "centroid_lat": 16.55067,
+    "approx_area_km2": 785.01,
+    "worldpop_2020": 557525
+  },
+  {
+    "id": 14,
+    "name": "Chintalapudi",
+    "district": "WestGodavari",
+    "pixel_count": 46866,
+    "centroid_lon": 81.09021,
+    "centroid_lat": 17.03646,
+    "approx_area_km2": 1275.93,
+    "worldpop_2020": 307312
+  },
+  {
+    "id": 15,
+    "name": "Eluru",
+    "district": "WestGodavari",
+    "pixel_count": 48567,
+    "centroid_lon": 81.17615,
+    "centroid_lat": 16.76161,
+    "approx_area_km2": 1322.24,
+    "worldpop_2020": 699586
+  },
+  {
+    "id": 16,
+    "name": "Kovvur",
+    "district": "WestGodavari",
+    "pixel_count": 33540,
+    "centroid_lon": 81.57756,
+    "centroid_lat": 17.01891,
+    "approx_area_km2": 913.13,
+    "worldpop_2020": 472737
+  },
+  {
+    "id": 17,
+    "name": "Narsapur",
+    "district": "WestGodavari",
+    "pixel_count": 24590,
+    "centroid_lon": 81.68926,
+    "centroid_lat": 16.47817,
+    "approx_area_km2": 669.46,
+    "worldpop_2020": 654113
+  },
+  {
+    "id": 18,
+    "name": "Polavaram",
+    "district": "WestGodavari",
+    "pixel_count": 54818,
+    "centroid_lon": 81.40165,
+    "centroid_lat": 17.25338,
+    "approx_area_km2": 1492.42,
+    "worldpop_2020": 249391
+  },
+  {
+    "id": 19,
+    "name": "Tadepallegudem",
+    "district": "WestGodavari",
+    "pixel_count": 33714,
+    "centroid_lon": 81.45651,
+    "centroid_lat": 16.83185,
+    "approx_area_km2": 917.86,
+    "worldpop_2020": 433358
+  },
+  {
+    "id": 20,
+    "name": "Tanuku",
+    "district": "WestGodavari",
+    "pixel_count": 21440,
+    "centroid_lon": 81.67604,
+    "centroid_lat": 16.70751,
+    "approx_area_km2": 583.7,
+    "worldpop_2020": 593798
+  }
+]

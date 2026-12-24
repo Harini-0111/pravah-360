@@ -11,12 +11,51 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse, HTMLResponse
 
 from backend.app.api.endpoints import router as api_router
+from backend.app.services.flood_risk_service import BaseAppDataMissingError
+from backend.app.services.research_intelligence_service import (
+    ResearchDataMissingError,
+    research_intelligence_service,
+)
 
 app = FastAPI(
     title="Geospatial Flood Intelligence & Decision Support System",
     description="Explainable Geospatial AI for Flood Risk and Impact Assessment with Human-Readable Geographic Place Names",
     version="2.0.0"
 )
+
+
+@app.exception_handler(BaseAppDataMissingError)
+def base_data_missing_handler(request: Request, exc: BaseAppDataMissingError):
+    return JSONResponse(
+        status_code=503,
+        content={
+            "error": "BASE_DATA_MISSING",
+            "detail": str(exc),
+            "missing_count": len(exc.missing_files),
+            "missing_files": exc.missing_files,
+            "remediation": (
+                "Install PRAVAH360_Base_App_Data_v1.0.zip at the repository root (see README.md Section 9.1), "
+                "then verify with: python scripts/validate_base_data.py"
+            ),
+        },
+    )
+
+
+@app.exception_handler(ResearchDataMissingError)
+def research_data_missing_handler(request: Request, exc: ResearchDataMissingError):
+    return JSONResponse(
+        status_code=503,
+        content={
+            "error": "RESEARCH_DATA_MISSING",
+            "detail": str(exc),
+            "missing_count": len(exc.missing_files),
+            "missing_files": exc.missing_files,
+            "remediation": (
+                "Download PRAVAH360_Research_Data_v1.0.zip from GitHub Releases and extract it into the repository root, "
+                "then verify with: python scripts/research/validate_research_data.py"
+            ),
+        },
+    )
 
 # Enable CORS for local dev and web clients
 app.add_middleware(
@@ -64,8 +103,20 @@ def health_check():
         "status": "healthy",
         "system": "Geospatial Flood Intelligence System",
         "study_area": "Lower Godavari Basin, Andhra Pradesh",
-        "phase": "Phase 2 - Geographic Area Identification & Alerts"
+        "phase": "Research-Enhanced Multi-Model MCDM+ML+SHAP Platform"
     }
+
+@app.get("/health")
+def legacy_health_check():
+    return health_check()
+
+@app.get("/api/data-status")
+def legacy_data_status():
+    return research_intelligence_service.get_data_status()
+
+@app.get("/api/raster-analysis")
+def legacy_raster_analysis(lat: float = 16.78, lon: float = 81.88):
+    return research_intelligence_service.analyze_point(lat=lat, lon=lon)
 
 @app.get("/api/v1/boundaries/mandals-geojson")
 def get_mandals_geojson():
@@ -73,7 +124,15 @@ def get_mandals_geojson():
     if os.path.exists(BOUNDARIES_GEOJSON):
         with open(BOUNDARIES_GEOJSON, "r", encoding="utf-8") as f:
             return json.load(f)
-    return JSONResponse(status_code=404, content={"error": "Boundary GeoJSON not found"})
+    return JSONResponse(
+        status_code=503,
+        content={
+            "error": "BASE_DATA_MISSING",
+            "detail": "Lower Godavari mandals boundary GeoJSON not found.",
+            "missing_files": ["data/processed/boundaries/lower_godavari_mandals.geojson"],
+            "remediation": "Install PRAVAH360_Base_App_Data_v1.0.zip per README.md Section 9.1.",
+        },
+    )
 
 # Serve frontend single-page application
 if os.path.exists(FRONTEND_DIR):

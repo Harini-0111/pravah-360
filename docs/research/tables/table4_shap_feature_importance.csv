@@ -1,0 +1,17 @@
+feature,mean_abs_shap,relative_importance_pct,corr_with_feature
+elevation,1.73039,21.96,-0.7059
+crop_frac,1.58378,20.1,0.9852
+mndwi_dry,0.84052,10.67,0.8644
+hand,0.82774,10.51,-0.5236
+ndvi_dry,0.80386,10.2,0.6596
+slope,0.40746,5.17,-0.4298
+rain_monsoon_mean_mm,0.35951,4.56,0.5601
+clay_pct,0.23485,2.98,0.4813
+dist_river_m,0.21035,2.67,-0.3166
+drainage_density,0.19484,2.47,0.8664
+curvature,0.15368,1.95,-0.1258
+upa_log,0.15162,1.92,-0.2586
+twi,0.13359,1.7,0.6153
+bulk_density,0.11807,1.5,0.1668
+spi,0.08883,1.13,-0.4147
+built_frac,0.03974,0.5,-0.9783

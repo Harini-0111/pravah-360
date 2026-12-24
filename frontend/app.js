@@ -1343,9 +1343,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!globeInstance) initGlobalEarth();
 
       } else if (workspaceId === 'operations') {
-
         initOperationsWorkspace();
-
+      } else if (workspaceId === 'research') {
+        if (typeof window.renderResearchWorkspaceDashboard === 'function') window.renderResearchWorkspaceDashboard();
       }
 
     }, 60);
@@ -1611,14 +1611,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     explorerLayers.sarAmbig = L.imageOverlay('/static/overlays/sentinel1_ambiguous_wetsoil.png', SAR_BOUNDS, {
-
       opacity: 0.60,
-
       interactive: false,
-
       zIndex: 330
-
     });
+
+    const RESEARCH_BOUNDS = [[16.2995, 80.84], [18.02, 82.6205]];
+    explorerLayers.sar2024Jul = L.imageOverlay('/static/overlays/research/sar_2024_jul.png', RESEARCH_BOUNDS, { opacity: 0.78, interactive: false, zIndex: 355 });
+    explorerLayers.sarRecurrent = L.imageOverlay('/static/overlays/research/sar_recurrent_frequency.png', RESEARCH_BOUNDS, { opacity: 0.78, interactive: false, zIndex: 356 });
+    explorerLayers.hybridSusc = L.imageOverlay('/static/overlays/research/hybrid_susceptibility.png', RESEARCH_BOUNDS, { opacity: 0.68, interactive: false, zIndex: 325 });
 
 
 
@@ -2195,8 +2196,10 @@ document.addEventListener('DOMContentLoaded', () => {
     toggleLayer('chkLyrSarPerm', explorerLayers.sarPerm);
 
     toggleLayer('chkLyrSarAmbig', explorerLayers.sarAmbig);
-
     toggleLayer('chkLyrSusceptibility', explorerLayers.susceptibility);
+    toggleLayer('chkLyrSar2024Jul', explorerLayers.sar2024Jul);
+    toggleLayer('chkLyrSarRecurrent', explorerLayers.sarRecurrent);
+    toggleLayer('chkLyrHybridSusc', explorerLayers.hybridSusc);
 
 
 
@@ -2393,10 +2396,9 @@ document.addEventListener('DOMContentLoaded', () => {
             { label: 'River Dist', val: data.distance_to_river_m !== undefined ? `${Math.round(data.distance_to_river_m)} m` : 'N/A' },
 
             { label: 'District', val: data.district_name || 'N/A' }
-
           ]
-
         });
+        if (typeof window.fetchPointShapIntoDrawer === 'function') window.fetchPointShapIntoDrawer(lat, lon);
 
       })
 

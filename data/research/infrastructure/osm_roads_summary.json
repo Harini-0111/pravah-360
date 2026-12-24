@@ -1,0 +1,160 @@
+{
+  "source": "OpenStreetMap Overpass API",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "acquired_utc": "2026-12-16T16:09:46.813049+00:00",
+  "sha256": "8abf0265639f605380978c99637c4cd8e9540735b7f306f43005e142149ba7a7",
+  "total_features_inside_21_mandals": 8749,
+  "total_bridge_segments": 3691,
+  "highway_class_counts": {
+    "primary": 1591,
+    "trunk": 1294,
+    "footway": 21,
+    "secondary": 3637,
+    "tertiary": 592,
+    "unclassified": 334,
+    "secondary_link": 1,
+    "residential": 645,
+    "track": 404,
+    "path": 13,
+    "proposed": 1,
+    "bridleway": 2,
+    "service": 113,
+    "road": 4,
+    "tertiary_link": 2,
+    "steps": 6,
+    "motorway": 67,
+    "construction": 9,
+    "trunk_link": 5,
+    "living_street": 6,
+    "motorway_link": 2
+  },
+  "total_road_km": 7752.53,
+  "mandal_breakdown": {
+    "Addatigala": {
+      "highway_km": 277.859,
+      "trunk_primary_km": 94.793,
+      "bridge_count": 129,
+      "segment_count": 251
+    },
+    "Amalapuram": {
+      "highway_km": 264.84,
+      "trunk_primary_km": 122.754,
+      "bridge_count": 91,
+      "segment_count": 219
+    },
+    "Kakinada": {
+      "highway_km": 444.788,
+      "trunk_primary_km": 259.871,
+      "bridge_count": 413,
+      "segment_count": 859
+    },
+    "Kottapeta": {
+      "highway_km": 238.318,
+      "trunk_primary_km": 134.392,
+      "bridge_count": 118,
+      "segment_count": 281
+    },
+    "Mummidivaram": {
+      "highway_km": 139.761,
+      "trunk_primary_km": 57.529,
+      "bridge_count": 31,
+      "segment_count": 93
+    },
+    "Peddapuram": {
+      "highway_km": 424.983,
+      "trunk_primary_km": 205.921,
+      "bridge_count": 59,
+      "segment_count": 261
+    },
+    "Pithapuram": {
+      "highway_km": 200.749,
+      "trunk_primary_km": 109.295,
+      "bridge_count": 77,
+      "segment_count": 191
+    },
+    "Prathipadu": {
+      "highway_km": 200.402,
+      "trunk_primary_km": 73.495,
+      "bridge_count": 51,
+      "segment_count": 141
+    },
+    "Rajahmundry": {
+      "highway_km": 716.218,
+      "trunk_primary_km": 300.41,
+      "bridge_count": 106,
+      "segment_count": 632
+    },
+    "Ramachandrapuram": {
+      "highway_km": 518.461,
+      "trunk_primary_km": 209.703,
+      "bridge_count": 136,
+      "segment_count": 385
+    },
+    "RampaChodavaram": {
+      "highway_km": 200.395,
+      "trunk_primary_km": 112.526,
+      "bridge_count": 124,
+      "segment_count": 193
+    },
+    "Razole": {
+      "highway_km": 271.902,
+      "trunk_primary_km": 86.553,
+      "bridge_count": 124,
+      "segment_count": 287
+    },
+    "Tuni": {
+      "highway_km": 241.453,
+      "trunk_primary_km": 126.146,
+      "bridge_count": 54,
+      "segment_count": 138
+    },
+    "Bhimavaram": {
+      "highway_km": 457.08,
+      "trunk_primary_km": 186.315,
+      "bridge_count": 509,
+      "segment_count": 918
+    },
+    "Chintalapudi": {
+      "highway_km": 457.779,
+      "trunk_primary_km": 261.73,
+      "bridge_count": 74,
+      "segment_count": 260
+    },
+    "Eluru": {
+      "highway_km": 553.217,
+      "trunk_primary_km": 311.731,
+      "bridge_count": 548,
+      "segment_count": 1055
+    },
+    "Kovvur": {
+      "highway_km": 455.714,
+      "trunk_primary_km": 261.952,
+      "bridge_count": 258,
+      "segment_count": 700
+    },
+    "Narsapur": {
+      "highway_km": 476.078,
+      "trunk_primary_km": 199.146,
+      "bridge_count": 257,
+      "segment_count": 651
+    },
+    "Polavaram": {
+      "highway_km": 263.012,
+      "trunk_primary_km": 122.103,
+      "bridge_count": 79,
+      "segment_count": 217
+    },
+    "Tadepallegudem": {
+      "highway_km": 476.131,
+      "trunk_primary_km": 228.34,
+      "bridge_count": 193,
+      "segment_count": 613
+    },
+    "Tanuku": {
+      "highway_km": 473.395,
+      "trunk_primary_km": 200.431,
+      "bridge_count": 270,
+      "segment_count": 688
+    }
+  }
+}

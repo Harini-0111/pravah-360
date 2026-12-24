@@ -31,7 +31,7 @@ DEFAULT_STATIONS = [
         "current_water_level_m": 13.80,
         "discharge_cusecs": 850000.0,
         "flood_status": "NORMAL",
-        "is_live": True,
+        "is_live": False,
         "data_source": "AP Water Resources Dept (WRD) / CWC Hydrological Network",
         "observation_note": "First warning signal at 11.75 ft (14.50m); Second warning at 13.75 ft; Third (Danger) warning at 17.75 ft (16.50m)."
     },
@@ -48,7 +48,7 @@ DEFAULT_STATIONS = [
         "current_water_level_m": 14.20,
         "discharge_cusecs": 920000.0,
         "flood_status": "ALERT_STAGE",
-        "is_live": True,
+        "is_live": False,
         "data_source": "Central Water Commission (CWC) Godavari Basin Organisation",
         "observation_note": "1st Warning Stage: 43.0 ft (13.10m) • 2nd Warning: 48.0 ft (14.63m) • 3rd (Danger) Warning: 53.0 ft (16.15m)."
     },
@@ -65,7 +65,7 @@ DEFAULT_STATIONS = [
         "current_water_level_m": 24.10,
         "discharge_cusecs": 820000.0,
         "flood_status": "NORMAL",
-        "is_live": True,
+        "is_live": False,
         "data_source": "Polavaram Project Authority / AP WRD",
         "observation_note": "Upstream reservoir pond level monitoring. Regulated spillway discharge toward Lower Godavari Delta."
     },
@@ -82,7 +82,7 @@ DEFAULT_STATIONS = [
         "current_water_level_m": 36.50,
         "discharge_cusecs": 210000.0,
         "flood_status": "NORMAL",
-        "is_live": True,
+        "is_live": False,
         "data_source": "CWC Lower Godavari Circle",
         "observation_note": "Key tributary inflow gauge draining Chhattisgarh and Odisha catchment into the Godavari gorge reach."
     }

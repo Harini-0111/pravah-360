@@ -43,17 +43,17 @@ Retrieves basin-wide flood susceptibility statistics, AHP criteria weightings, a
   {
     "study_area": "Lower Godavari Basin, AP",
     "total_mandals": 21,
-    "baseline_population": 9126353,
+    "baseline_population": 9126355,
     "elevated_exposure_population": 8252724,
     "critical_facilities_total": 1542,
     "ahp_weights": {
-      "elevation": 0.3125,
-      "slope": 0.3125,
-      "distance_to_river": 0.1875,
-      "land_cover": 0.0938,
-      "drainage_density": 0.0938
+      "elevation": 0.25,
+      "distance_to_river": 0.25,
+      "slope": 0.20,
+      "land_cover": 0.15,
+      "historical_hazard": 0.15
     },
-    "consistency_ratio": 0.0001
+    "consistency_ratio": 0.000134
   }
   ```
 
@@ -133,7 +133,7 @@ Returns verified emergency response helpline numbers, SDRF control rooms, and di
 ## 5. Model Validation & Transparency
 
 ### `GET /api/v1/prediction/validation-report`
-Returns the transparent evaluation metrics of the susceptibility classifier when benchmarked against the July 2022 flood candidate ground truth.
+Returns the backward-compatible legacy experimental susceptibility benchmark across historical and scenario observations (retained for API compatibility; superseded scientifically by `/api/v1/research/benchmarks`). Does not establish independent real-world predictive accuracy.
 
 - **Response `200 OK`:**
   ```json
@@ -174,3 +174,15 @@ Synthesizes Telugu (`te-IN`) or English (`en-IN`) speech audio payloads for emer
     "spoken_text": "..."
   }
   ```
+
+---
+
+## 7. Research AI, Explainability (SHAP) & Compatibility Endpoints
+
+- `GET /health` and `GET /api/v1/health`: Application health & active research-enhanced phase status.
+- `GET /api/data-status` and `GET /api/v1/research/data-status`: Harmonized `1147 × 1187` grid status, `5` same-track Descending Sentinel-1 events, OSM road/bridge counts (`8,749` segments, `3,691` bridges), and model/API-key transparency (`GOOGLE_WEATHER_API_KEY`, CWC stored gauge benchmarks, prospective GloFAS).
+- `GET /api/raster-analysis?lat=16.78&lon=81.88` and `GET /api/v1/research/explain-point?lat=16.78&lon=81.88`: Multi-model (`AHP`, `TOPSIS`, `VIKOR`, `Random_Forest`, `XGBoost`, `Hybrid_MCDM_XGB`) susceptibility scores, live `TreeExplainer` SHAP factor attributions, and pixel-level `2020–2024` SAR inundation history.
+- `GET /api/v1/research/benchmarks`: Complete `13`-model comparison across Random 5-Fold CV, Spatial Block 5-Fold CV (Bootstrap 95% CIs, Fold Mean ± SD, ECE/Brier), McNemar tests, feature ablation, SHAP global rankings, and Retrospective/Chronological/Cross-Basin validation tables.
+- `GET /api/v1/research/sar-events`: Multi-event Descending SAR flood areas (`2020_aug`–`2024_sep`) and July 2022 Sentinel-2 optical cross-validation (`Precision = 82.81%`, `Recall = 38.88%`, `IoU = 0.3597`).
+- `GET /api/v1/research/mandals-exposure`: 21-mandal WorldPop, OSM road/bridge, critical facility exposure, and composite DSS priority tiers.
+- `POST /api/v1/research/predict-scenario`: Interactive What-If XGBoost susceptibility prediction and top SHAP driver attribution.

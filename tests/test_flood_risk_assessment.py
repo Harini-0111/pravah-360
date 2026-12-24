@@ -5,6 +5,7 @@ Project: AI-Based Flood Risk, Impact Assessment and Emergency Decision Support
 Study Area: Lower Godavari Basin (21 Mandals), Andhra Pradesh, India
 """
 
+import os
 import unittest
 from typing import Dict, Any
 from fastapi import HTTPException
@@ -24,7 +25,19 @@ from backend.app.schemas.flood_risk import (
 )
 from backend.app.api import endpoints
 
+REQUIRE_FULL_DATA = os.getenv("PRAVAH360_REQUIRE_FULL_DATA") == "1"
+BASE_DATA_AVAILABLE = all(os.path.exists(p) for p in (
+    "data/processed/boundaries/lower_godavari_mandals.geojson",
+    "data/processed/boundaries/andhra_pradesh_districts.geojson",
+    "data/processed/rivers/lower_godavari_hydrorivers.geojson",
+    "data/raw/dem/Copernicus_DSM_COG_10_N16_00_E081_00_DEM.tif",
+))
 
+
+@unittest.skipUnless(
+    REQUIRE_FULL_DATA or BASE_DATA_AVAILABLE,
+    "Requires PRAVAH360_Base_App_Data_v1.0.zip (set PRAVAH360_REQUIRE_FULL_DATA=1 to enforce)",
+)
 class TestFloodRiskAssessmentService(unittest.TestCase):
     """Unit tests for FloodRiskAssessmentService calculations and datasets."""
 
@@ -256,6 +269,10 @@ class TestFloodRiskAssessmentService(unittest.TestCase):
         self.assertEqual(basin.total_mapped_facilities, 1542)
 
 
+@unittest.skipUnless(
+    REQUIRE_FULL_DATA or BASE_DATA_AVAILABLE,
+    "Requires PRAVAH360_Base_App_Data_v1.0.zip (set PRAVAH360_REQUIRE_FULL_DATA=1 to enforce)",
+)
 class TestFloodRiskAPIEndpoints(unittest.TestCase):
     """Integration tests for Phase 4 FastAPI endpoints."""
 
